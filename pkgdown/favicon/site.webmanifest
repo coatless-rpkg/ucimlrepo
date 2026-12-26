@@ -1,0 +1,7 @@
+{
+  "name": "ucimlrepo",
+  "short_name": "ucimlrepo",
+  "icons": [{ "src": "favicon-96x96.png", "sizes": "96x96", "type": "image/png" }],
+  "theme_color": "#1B3D6D",
+  "background_color": "#FFFFFF"
+}

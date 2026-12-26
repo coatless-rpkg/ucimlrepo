@@ -1,0 +1,80 @@
+/* Diagrams come as a light and a dark image. Show the one that matches the light
+   switch, which sets data-bs-theme on <html>. The help page hides its dark image
+   with a style of its own, for viewers without this file. */
+.only-dark {
+  display: none;
+}
+
+[data-bs-theme="dark"] .only-light {
+  display: none;
+}
+
+[data-bs-theme="dark"] .only-dark {
+  display: inline !important;
+}
+
+/* pkgdown inverts plots in dark mode. Keep their colors, because the text names
+   them. */
+[data-bs-theme="dark"] img.r-plt,
+[data-bs-theme="dark"] .cell-output-display img {
+  filter: none;
+  border-radius: 0.5rem;
+}
+
+/* Some air between the logo of the README and the text beside it. */
+img[align="right"] {
+  margin-left: 1rem;
+}
+
+/* On a phone, diagrams scroll sideways instead of shrinking, so that their text
+   stays readable. */
+@media (max-width: 767px) {
+  .diagram,
+  p:has(> picture),
+  p:has(> .only-light) {
+    overflow-x: auto;
+  }
+
+  .diagram img,
+  p > picture > img,
+  p > .only-light,
+  p > .only-dark {
+    min-width: 760px;
+  }
+
+  .diagram figcaption {
+    position: sticky;
+    left: 0;
+  }
+}
+
+/* The boxes that extra.js makes of the README's notes. */
+.readme-note {
+  --note: #1f5fa8;
+  padding: 0.75rem 1rem;
+  border-left: 0.25rem solid var(--note);
+  border-radius: 0.25rem;
+  background-color: color-mix(in srgb, var(--note) 8%, transparent);
+  color: inherit;
+}
+
+.readme-note-important {
+  --note: #d79a00;
+}
+
+[data-bs-theme="dark"] .readme-note {
+  --note: #6faee8;
+}
+
+[data-bs-theme="dark"] .readme-note-important {
+  --note: #ffcb3d;
+}
+
+.readme-note-title {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.readme-note > :last-child {
+  margin-bottom: 0;
+}

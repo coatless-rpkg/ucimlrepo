@@ -1,11 +1,40 @@
 url: https://r-pkg.thecoatlessprofessor.com/ucimlrepo/
+
 template:
   bootstrap: 5
+  light-switch: true
+  bslib:
+    primary: "#1f5fa8"
+    base_font: {google: "Inter"}
+    code_font: {google: "JetBrains Mono"}
 
 navbar:
   structure:
-    left: [intro, reference, articles, tutorials, news, blog]
+    left: [intro, articles, reference, news, blog]
+    right: [search, github, lightswitch]
   components:
+    intro:
+      text: Get Started
+      href: articles/getting-started.html
     blog:
       text: Blog posts
       href: https://blog.thecoatlessprofessor.com/projects/ucimlrepo/
+
+articles:
+  - title: "Guides"
+    navbar: ~
+    contents:
+      - getting-started
+      - inside-a-data-set
+      - from-data-to-model
+
+reference:
+  - title: "Find a data set"
+    desc: "Search the repository by name or subject area"
+    contents:
+      - list_available_datasets
+
+  - title: "Fetch it"
+    desc: "Get the data, its variables and its metadata"
+    contents:
+      - fetch_ucirepo

@@ -18,9 +18,9 @@
 
 - `fetch_ucirepo()` returns the right columns when a file uses a column name more
   than once. It used to return the first of them each time. This changes the
-  `features` of Lymphography (63), Parkinsons (174), Istanbul Stock Exchange
-  (247) and Diabetic Retinopathy Debrecen (329), and all `targets` of Stock
-  Portfolio Performance (390), which were copies of its features.
+  `features` of Lymphography, Parkinsons, Istanbul Stock Exchange and Diabetic
+  Retinopathy Debrecen, and all `targets` of Stock Portfolio Performance, which
+  were copies of its features.
 
 - Missing values are `NA`. UCI writes them as `NaN`, which `fetch_ucirepo()` used
   to return as the number `NaN`, or as the text `"NaN"` in a column of text,
@@ -48,6 +48,9 @@
   what each message means. All come in a light and a dark version.
 
 - A new hex logo, light and dark, still and animated.
+
+- The website has a dark mode, the guides above, and a reference grouped by task.
+  Notes from the README show up as boxes there, and no longer as `[!NOTE]`.
 
 - The help pages describe R data frames and the fields that UCI really sends.
   They also no longer say that part of a name is enough for `fetch_ucirepo()`.
