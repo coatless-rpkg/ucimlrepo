@@ -1,163 +1,126 @@
-#' Empty Search Response
+#' List the Data Sets That Can Be Fetched
 #'
-#' Internal function to create an empty search response.
+#' Lists the data sets in the UCI ML Repository that [fetch_ucirepo()] can
+#' import. These are about a third of the repository. The others have no single
+#' data file and are only on the UCI website.
 #'
-#' @return
-#' A data frame with three empty columns of 'id', 'name', and 'url'.
+#' Without arguments you get all of them. Arguments narrow the list down and can
+#' be combined.
 #'
-#' @seealso
-#' [`list_available_datasets()`]
-#'
-#' @keywords internal
-empty_search_response <- function() {
-  search <- data.frame(
-    id = integer(),
-    name = character(),
-    url = character(),
-    stringsAsFactors = FALSE
-  )
-
-  # Nullify attributes
-  attr(search, 'filter') <- NULL
-  attr(search, 'search') <- NULL
-  attr(search, 'area') <-  NULL
-
-  search
-}
-
-
-
-#' List Available Datasets from UCI ML Repository
-#'
-#' Prints a list of datasets that can be imported via the \code{fetch_ucirepo} function.
-#'
-#' @param filter Character. Optional query to filter available datasets based on a label.
-#' @param search Character. Optional query to search for available datasets by name.
-#' @param area Character. Optional query to filter available datasets based on subject area.
+#' @param filter Character. A selection made by UCI: `"python"`, the default, for
+#'   everything that can be imported, or `"aim-ahead"` for health data sets
+#'   picked for the AIM-AHEAD program.
+#' @param search Character. Text to look for in the names. Part of a name is
+#'   enough, and upper and lower case do not matter.
+#' @param area Character. A subject area: `"biology"`, `"business"`,
+#'   `"climate and environment"`, `"computer science"`, `"engineering"`,
+#'   `"games"`, `"health and medicine"`, `"law"`, `"physics and chemistry"`,
+#'   `"social science"` or `"other"`.
 #'
 #' @return
-#' A data frame containing the list of available datasets
-#' with columns of:
+#' A data frame with one row per data set:
 #'
-#' - **id**: Integer ID for the data set.
-#' - **name**: Name of Dataset
-#' - **url**: Download location of the data set
+#' - **id**: Integer. ID of the data set, for use in [fetch_ucirepo()].
+#' - **name**: Character. Name of the data set.
+#' - **url**: Character. Address of the data file.
 #'
-#' In the event the search fails, the data frame returned will be empty.
+#' With `filter = "aim-ahead"` it also has a **description** and the address of
+#' an example in Python, **demo_notebook**.
+#'
+#' If UCI cannot be reached, does not know the `filter` or `area`, or has no
+#' match, you get a message that says which, and a data frame without rows.
+#'
+#' @seealso [fetch_ucirepo()] to import a data set from the list.
 #'
 #' @export
 #' @examples
-#' list_available_datasets(search = "iris")
+#' # Search by name
+#' list_available_datasets(search = "heart")
+#'
+#' # List a subject area
 #' list_available_datasets(area = "social science")
-#' list_available_datasets(filter = "python") # Required for now...
+#'
+#' # Combine the two
+#' list_available_datasets(search = "wine", area = "business")
+#'
+#' # Without arguments, the list holds everything that can be fetched
+#' available <- list_available_datasets()
+#' nrow(available)
 list_available_datasets <- function(filter, search, area) {
+  # Only what was asked for. It is kept with the result, for the printed title.
+  asked <- list()
+  if (!missing(filter)) asked$filter <- tolower(check_string(filter, "filter"))
+  if (!missing(search)) asked$search <- tolower(check_string(search, "search"))
+  if (!missing(area)) asked$area <- check_string(area, "area")
 
-  # Validate filter input
-  if (!missing(filter)) {
-    if (!is.character(filter)) {
-      stop('Filter must be a string')
-    }
-    filter <- tolower(filter)
+  or_empty(list_datasets(asked), empty_search_response())
+}
+
+list_datasets <- function(asked) {
+  # Without a filter, UCI also lists the data sets that cannot be imported.
+  query <- utils::modifyList(list(filter = "python"), asked)
+
+  records <- uci_json(API_LIST_URL, query)
+  if (length(records) == 0) {
+    uci_unavailable("No UCI data sets", describe_query(asked))
   }
 
-  # Validate search input
-  if (!missing(search)) {
-    if(!is.character(search) ) {
-      stop('Search query must be a string')
-    }
-    search <- tolower(search)
+  sets <- text_table(records)
+  sets$id <- as.integer(sets$id)
+
+  new_list(sets, asked)
+}
+
+new_list <- function(sets, asked = list()) {
+  attr(sets, "filter") <- asked$filter
+  attr(sets, "search") <- asked$search
+  attr(sets, "area") <- asked$area
+  class(sets) <- c("ucimlrepo_list_of_available_datasets", "data.frame")
+  sets
+}
+
+# What list_available_datasets() returns when there is nothing to list.
+empty_search_response <- function() {
+  new_list(data.frame(id = integer(), name = character(), url = character()))
+}
+
+check_string <- function(x, arg) {
+  if (!is.character(x) || length(x) != 1 || is.na(x)) {
+    stop("`", arg, "` must be a single string.", call. = FALSE)
   }
+  x
+}
 
-  # Construct endpoint URL
-  query_params <- list()
-  if (!missing(filter)) {
-    query_params$filter <- filter
-  } else {
-    query_params$filter <- 'python'  # default filter should be 'r', but python for now.
+# Such as: for search "nino", area "climate and environment"
+describe_query <- function(asked) {
+  if (length(asked) == 0) {
+    return("")
   }
-
-  if (!missing(search)) {
-    query_params$search <- search
-  }
-  if (!missing(area)) {
-    query_params$area <- area
-  }
-
-  # Fetch list of datasets from API
-  response <- try({
-    httr2::request(API_LIST_URL) |>
-      httr2::req_url_query(!!!query_params) |>
-      httr2::req_perform()
-  })
-
-  if (inherits(response, "try-error")) {
-    message('Error connecting to server')
-    return(invisible(empty_search_response()))
-  }
-
-  # Convert body to JSON
-  # Avoid enforcing the application/json format response
-  data <- response |> httr2::resp_body_json(check_type = FALSE) |> {\(x) x$data}()
-
-  if (response$status_code != 200) {
-    message('Error fetching datasets with status code: ', response$status_code)
-    return(invisible(empty_search_response()))
-  }
-
-  if (length(data) == 0) {
-    message('No datasets found')
-    return(invisible(empty_search_response()))
-  }
-
-  # Create and return a table of data
-  table_of_data <- as.data.frame(do.call(rbind, data))
-
-  # Add attributes to the data frame
-  attr(table_of_data, 'filter') <- if(!missing(filter)) filter else NULL
-  attr(table_of_data, 'search') <- if(!missing(search)) search else NULL
-  attr(table_of_data, 'area') <-  if(!missing(area)) area else NULL
-
-  # Add class to the data frame to allow for customized print
-  class(table_of_data) <- c('ucimlrepo_list_of_available_datasets', 'data.frame')
-
-  return(table_of_data)
+  paste0(" for ", paste0(names(asked), ' "', unlist(asked), '"', collapse = ", "))
 }
 
 #' @export
 print.ucimlrepo_list_of_available_datasets <- function(x, ...) {
-
-  # Create separate data frame to operate on...
-  x2 <- x
-
-  # Unpack
-  filter <- attr(x, 'filter')
-  search <- attr(x, 'search')
-  area <- attr(x, 'area')
-
-  # Nullify
-  attr(x2, 'filter') <- NULL
-  attr(x2, 'search') <- NULL
-  attr(x2, 'area') <- NULL
-  class(x2) <- 'data.frame'
-
-  # Print table title
-  title <- paste0(
-    'The following ', if (!is.null(filter)) paste0(filter, ' ') else '',
-    'datasets are available',
-    if (!is.null(search)) paste0(' for search query "', search, '"') else '', ':'
-  )
-
-  cat(paste(rep('-', nchar(title)), collapse = ''), fill = TRUE)
-  cat(title, fill = TRUE)
-  if (!is.null(area)) {
-    cat(paste0('For subject area: ', area), fill = TRUE)
+  if (!all(c("id", "name") %in% names(x))) {
+    return(invisible(NextMethod()))
   }
-  cat(paste(rep('-', nchar(title)), collapse = ''), fill = TRUE)
 
+  kept <- intersect(c("filter", "search", "area"), names(attributes(x)))
+  asked <- describe_query(attributes(x)[kept])
+  if (nrow(x) == 0) {
+    cat("No UCI data sets", asked, "\n", sep = "")
+    return(invisible(x))
+  }
 
-  # Print the table
-  print(x2[, c('name', 'id')], row.names = FALSE, right = FALSE)
+  # One line per data set. As a data frame, a long name would push the ids into
+  # a block of their own.
+  cat(count(nrow(x), "UCI data set"), asked, "\n\n", sep = "")
+  ids <- format(c("id", x$id), justify = "right")
+  cat(paste0(" ", ids, "  ", c("name", x$name)), sep = "\n")
 
-  cat(fill = TRUE)
+  others <- setdiff(names(x), c("id", "name"))
+  cat("\n", if (length(others) > 0) paste0("More columns: ", toString(others), "\n"), sep = "")
+  cat("To fetch one: fetch_ucirepo(id = ", x$id[1], ")\n", sep = "")
+
   invisible(x)
 }
