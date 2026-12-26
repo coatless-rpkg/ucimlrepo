@@ -11,3 +11,4 @@
 ^data-raw$
 ^\.superpowers$
 ^man/figures/logo-ucimlrepo\.png$
+^vignettes/\.quarto$

@@ -1,0 +1,123 @@
+---
+title: "Inside a Fetched Data Set"
+vignette: >
+  %\VignetteIndexEntry{Inside a Fetched Data Set}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    include-in-header: vignette-theme.html
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+---
+
+```{r}
+#| include: false
+# Saved replies from UCI, so that this page builds without a connection.
+if (file.exists("recorded/replay.R")) source("recorded/replay.R")
+```
+
+`fetch_ucirepo()` returns a list with three parts: the `data`, what UCI says about each of its `variables`, and `metadata` about where it comes from. This page goes through them with Auto MPG, which has the fuel consumption of 398 cars.
+
+```{r}
+library(ucimlrepo)
+
+auto <- fetch_ucirepo(id = 9)
+auto
+```
+
+<figure class="diagram"><img class="only-light" src="../man/figures/fetched-data-set.svg" alt="Parts of a fetched data set, shown for Auto MPG. data holds five parts. 1, ids: the column car_name, which only labels the rows. 2, features: seven columns a model learns from. 3, targets: the column mpg, which a model predicts. 4, original: all nine columns as they are in the file from UCI. 5, headers: the names of those columns. 6, variables: one row per column, with its role, type and meaning. 7, metadata: source, authors, DOI and more." style="width: 100%;" /><img class="only-dark" src="../man/figures/fetched-data-set-dark.svg" alt="Parts of a fetched data set, shown for Auto MPG. data holds five parts. 1, ids: the column car_name, which only labels the rows. 2, features: seven columns a model learns from. 3, targets: the column mpg, which a model predicts. 4, original: all nine columns as they are in the file from UCI. 5, headers: the names of those columns. 6, variables: one row per column, with its role, type and meaning. 7, metadata: source, authors, DOI and more." style="width: 100%;" /><figcaption>The parts of a fetched data set. The numbers match the list on the right.</figcaption></figure>
+
+## `data`: the columns
+
+`original` is the whole file from UCI. `ids`, `features` and `targets` hold its columns again, grouped by role.
+
+```{r}
+str(auto$data$features)
+```
+
+A role without columns is `NULL`. Not every data set has a target, so check with `is.null(auto$data$targets)` if your code relies on one.
+
+Missing values are `NA`, so the usual tools find them.
+
+```{r}
+colSums(is.na(auto$data$features))
+```
+
+## `variables`: what each column means
+
+`variables` has one row per column.
+
+```{r}
+auto$variables
+```
+
+Use it to pick columns by their type.
+
+```{r}
+integers <- with(auto$variables, name[role == "Feature" & type == "Integer"])
+head(auto$data$features[integers], 3)
+```
+
+The type is a label from UCI, not a promise. `origin` is listed as an integer, but the longer notes call it "multi-valued discrete". It is a code, so a model should treat it as a category.
+
+```{r}
+cat(auto$metadata$additional_info$variable_info)
+```
+
+## `metadata`: where the data comes from
+
+`metadata` has what the page of the data set shows, from a short abstract to the paper that introduced it.
+
+```{r}
+names(auto$metadata)
+```
+
+Start with the `abstract`. For more, `additional_info` has longer texts, such as a `summary` of how the data were collected or changed.
+
+```{r}
+auto$metadata$abstract
+```
+
+The other fields are enough for a citation.
+
+```{r}
+with(auto$metadata, cat(
+  paste0(toString(creators), " (", year_of_dataset_creation, "). ", name, " [Dataset]."),
+  "UCI Machine Learning Repository.",
+  paste0("https://doi.org/", dataset_doi),
+  sep = "\n"
+))
+```
+
+## Why a column ends up where it does
+
+UCI gives each variable a role, and the role decides which data frame its column goes to. Bike Sharing (id 275) has all four.
+
+<figure class="diagram"><img class="only-light" src="../man/figures/roles-split.svg" alt="How roles split a table, shown for Bike Sharing. The file from UCI, data$original, has 17 columns, and variables$role gives each one a role. The ID column instant goes to data$ids. The 13 Feature columns, such as dteday, season, hr and temp, go to data$features. The Target column cnt goes to data$targets. The Other columns, casual and registered, stay in data$original only. They add up to cnt, so a model that saw them would already know the answer." style="width: 100%;" /><img class="only-dark" src="../man/figures/roles-split-dark.svg" alt="How roles split a table, shown for Bike Sharing. The file from UCI, data$original, has 17 columns, and variables$role gives each one a role. The ID column instant goes to data$ids. The 13 Feature columns, such as dteday, season, hr and temp, go to data$features. The Target column cnt goes to data$targets. The Other columns, casual and registered, stay in data$original only. They add up to cnt, so a model that saw them would already know the answer." style="width: 100%;" /><figcaption>The role of a variable decides where its column goes. Bike Sharing counts the bikes rented in each hour.</figcaption></figure>
+
+`casual` and `registered` have the role `Other`, so they are only in `original`. They are the two halves of the target `cnt`. A model that saw them could add them up and look perfect without having learned anything.
+
+If you miss a column among the features, look for it there.
+
+```{r}
+#| eval: false
+bikes <- fetch_ucirepo(id = 275)
+subset(bikes$variables, role == "Other")
+```
+
+## Things to watch for
+
+**Names with spaces.** Column names are kept as they are in the file. Put a name such as `sepal length` in backticks: `` iris_uci$data$features$`sepal length` ``.
+
+**Names used twice.** A few files use one name for several columns. `original` keeps the names. In `features` and `targets` the copies get a number, such as `MDVP:Jitter` and `MDVP:Jitter.1` in Parkinsons (id 174).
+
+**Question marks.** A few files, such as the one of Adult (id 2), have a `?` where a value is missing. UCI does not declare it, so it stays, and a column of numbers with a `?` in it comes back as text. `type.convert(x, na.strings = "?", as.is = TRUE)` puts both right for a data frame `x`.
+
+**A warning about variables that are not in the data file.** UCI describes a column that its file does not have. The columns that it does have are not affected.
+
+---
+
+Data on this page: Quinlan, R. (1993). [Auto MPG](https://doi.org/10.24432/C5859H) [Dataset], and in the diagram Fanaee-T, H. (2013). [Bike Sharing](https://doi.org/10.24432/C5W894) [Dataset]. UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The replies from UCI were saved on 26 December 2026.

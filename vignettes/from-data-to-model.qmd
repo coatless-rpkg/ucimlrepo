@@ -1,0 +1,142 @@
+---
+title: "From UCI Data to a Model"
+vignette: >
+  %\VignetteIndexEntry{From UCI Data to a Model}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    include-in-header: vignette-theme.html
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+---
+
+```{r}
+#| include: false
+# Saved replies from UCI, so that this page builds without a connection.
+if (file.exists("recorded/replay.R")) source("recorded/replay.R")
+```
+
+A data set from UCI usually needs some work before you can fit a model. Codes have to become categories, gaps need a decision, and the target may need another form. This page does that for Heart Disease, fits a logistic regression, and checks it on patients the model has not seen. It uses only ucimlrepo and base R.
+
+## Fetch the data
+
+```{r}
+library(ucimlrepo)
+
+list_available_datasets(search = "heart")
+
+heart <- fetch_ucirepo(id = 45)
+heart
+```
+
+## Turn codes into categories
+
+The file has only numbers, also for something like the type of chest pain. As a number, type 4 would count as four times type 1. `variables` says which columns are categories.
+
+```{r}
+categories <- with(heart$variables, name[role == "Feature" & type == "Categorical"])
+categories
+
+patients <- heart$data$features
+patients[categories] <- lapply(patients[categories], factor)
+```
+
+What the codes mean is in the notes from UCI.
+
+```{r}
+notes <- strsplit(heart$metadata$additional_info$variable_info, "\r?\n")[[1]]
+writeLines(notes[grep("cp: chest pain type", notes) + 0:4])
+
+levels(patients$cp) <- c("typical", "atypical", "non-anginal", "asymptomatic")
+table(patients$cp)
+```
+
+## Give the target the form you need
+
+The target `num` goes from 0, for no heart disease, to 4.
+
+```{r}
+table(heart$data$targets$num)
+```
+
+According to the summary from UCI, most studies only ask whether there is any disease. So does this one.
+
+```{r}
+patients$disease <- heart$data$targets$num > 0
+```
+
+## Decide about missing values
+
+```{r}
+gaps <- colSums(is.na(patients))
+gaps[gaps > 0]
+
+complete <- na.omit(patients)
+nrow(complete)
+```
+
+That drops `r nrow(patients) - nrow(complete)` of `r nrow(patients)` patients, few enough to do without. With many gaps, dropping rows could distort the result.
+
+## Hold some patients back, then fit
+
+A model should be judged on data it has not seen, so 90 patients stay out of the fit.
+
+```{r}
+set.seed(1)
+held_out <- sample(nrow(complete), 90)
+train <- complete[-held_out, ]
+test <- complete[held_out, ]
+
+fit <- glm(disease ~ ., data = train, family = binomial)
+```
+
+## Check it on the others
+
+```{r}
+test$risk <- predict(fit, newdata = test, type = "response")
+table(predicted = test$risk > 0.5, actual = test$disease)
+```
+
+```{r}
+#| include: false
+percent <- function(x) paste0(round(100 * mean(x)), "%")
+right <- percent((test$risk > 0.5) == test$disease)
+guess <- percent(!test$disease)
+```
+
+The model is right for `r right` of these patients. Always saying "no disease" would be right for `r guess`.
+
+In the plot, each dot is a patient. Blue dots on the right are false alarms, and gold dots on the left are patients whose disease the model missed.
+
+```{r}
+#| label: risk
+#| fig-width: 7
+#| fig-height: 3.2
+#| dpi: 144
+#| out-width: "100%"
+#| fig-alt: "Two rows of dots, one dot for each of the 90 patients, placed by the predicted probability of heart disease. Most patients without disease are below 0.5, where the model says no, and most patients with disease are above it. On the wrong side are 11 patients without disease and 9 with disease."
+par(mar = c(4.5, 6, 2, 1), las = 1)
+stripchart(
+  risk ~ disease, data = test, method = "jitter", jitter = 0.2, pch = 19,
+  col = c("#1f5fa8", "#d79a00"), group.names = c("No disease", "Disease"),
+  xlim = c(0, 1), xlab = "Predicted probability of heart disease"
+)
+abline(v = 0.5, lty = 2, col = "gray40")
+mtext(c("model says no", "model says yes"), at = c(0.25, 0.75), line = 0.4)
+```
+
+The two gold dots at the far left matter most: the model was almost sure, and wrong. That is worth a look before anything else is tuned.
+
+## What to try next
+
+- **Repeat the split.** Another 90 patients give a somewhat different figure. Run it many times before you trust a small difference between two models.
+- **Try another data set.** The steps stay the same: look at `variables`, turn codes into categories, decide about gaps, hold some rows back.
+
+The data are fine for practice, but 303 patients from one clinic are no basis for decisions about anyone's health.
+
+---
+
+Data on this page: Janosi, A., Steinbrunn, W., Pfisterer, M. and Detrano, R. (1989). [Heart Disease](https://doi.org/10.24432/C52P4X) [Dataset]. UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The replies from UCI were saved on 26 December 2026.

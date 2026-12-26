@@ -39,6 +39,16 @@
 
 ## Documentation
 
+- Three vignettes, written in Quarto: "Getting Started with ucimlrepo", "Inside a
+  Fetched Data Set" and "From UCI Data to a Model". They show real replies from
+  UCI that are saved in the package, so they build without a connection.
+
+- Four annotated diagrams show the way from UCI to a model, the parts of a
+  fetched data set, how a variable's role decides where its column goes, and
+  what each message means. All come in a light and a dark version.
+
+- A new hex logo, light and dark, still and animated.
+
 - The help pages describe R data frames and the fields that UCI really sends.
   They also no longer say that part of a name is enough for `fetch_ucirepo()`.
 

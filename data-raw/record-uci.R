@@ -52,3 +52,22 @@ listing <- paste0(api, "/datasets/list?filter=python")
 record(paste0(listing, "&area=climate%20and%20environment"), test_file("list-climate.json"))
 record(paste0(listing, "&area=climate"), test_file("list-bad-area.json"))
 record(paste0(api, "/datasets/list?filter=aim-ahead"), test_file("list-aim-ahead.json"))
+
+# Vignettes ----
+#
+# Whole files, because the vignettes show their numbers. vignettes/recorded/replay.R
+# looks for these names, and stops when a vignette asks for something else.
+
+vignette_file <- function(name) file.path("vignettes/recorded", name)
+
+record(paste0(listing, "&search=auto"),
+  vignette_file("datasets-list-filter-python-search-auto.json"))
+record(paste0(listing, "&search=heart"),
+  vignette_file("datasets-list-filter-python-search-heart.json"))
+record(paste0(listing, "&area=climate%20and%20environment"),
+  vignette_file("datasets-list-filter-python-area-climate-and-environment.json"))
+record(paste0(api, "/dataset?name=heart"), vignette_file("dataset-name-heart.json"))
+record(paste0(api, "/dataset?id=9"), vignette_file("dataset-id-9.json"))
+record(paste0(files, "/9/data.csv"), vignette_file("9-data.csv"))
+record(paste0(api, "/dataset?id=45"), vignette_file("dataset-id-45.json"))
+record(paste0(files, "/45/data.csv"), vignette_file("45-data.csv"))
