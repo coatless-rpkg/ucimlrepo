@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# ucimlrepo <img src="man/figures/logo-ucimlrepo.png" align ="right" alt="A hexagonal logo of the ucimlrepo R package that shows data being downloaded from a repository" width ="150"/>
+# ucimlrepo <a href="https://r-pkg.thecoatlessprofessor.com/ucimlrepo/"><picture><source media="(prefers-color-scheme: dark)" srcset="man/figures/ucimlrepo-animated-logo-dark.svg"><img src="man/figures/ucimlrepo-animated-logo.svg" width="170" align="right" alt="The ucimlrepo logo: a table rises out of an archive box, with three blue feature columns and a gold target column that stands a little apart"/></picture></a>
 
 <!-- badges: start -->
 
