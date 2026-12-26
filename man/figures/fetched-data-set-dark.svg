@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 452" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-label="Parts of a fetched data set, shown for Auto MPG. data holds five parts. 1, ids: the column car_name, which only labels the rows. 2, features: seven columns a model learns from. 3, targets: the column mpg, which a model predicts. 4, original: all nine columns as they are in the file from UCI. 5, headers: the names of those columns. 6, variables: one row per column, with its role, type and meaning. 7, metadata: source, authors, DOI and more.">
+<defs>
+<filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1" stdDeviation="3" flood-opacity="0.3"/></filter>
+<marker id="tip" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L7 4 L0 7.5 z" fill="#64748b"/></marker>
+</defs>
+<g filter="url(#shadow)">
+<rect x="20" y="18" width="540" height="416" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+</g>
+<text x="38" y="46" font-size="13" fill="#e2e8f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">auto &lt;- fetch_ucirepo(id = 9)</text>
+<rect x="36" y="62" width="508" height="188" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<text x="48" y="82" font-size="11.5" fill="#e2e8f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">auto$data</text>
+<circle cx="57" cy="104" r="9" fill="#e2e8f0"/>
+<text x="57" y="107.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">1</text>
+<text x="71" y="108" font-size="11" fill="#cbd5e1" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$ids</text>
+<rect x="48" y="118" width="42" height="9" rx="2" fill="#64748b"/>
+<rect x="48" y="129" width="42" height="9" rx="2" fill="#3d4b5f"/>
+<rect x="48" y="140" width="42" height="9" rx="2" fill="#3d4b5f"/>
+<rect x="48" y="151" width="42" height="9" rx="2" fill="#3d4b5f"/>
+<circle cx="157" cy="104" r="9" fill="#e2e8f0"/>
+<text x="157" y="107.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">2</text>
+<text x="171" y="108" font-size="11" fill="#8fc3f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$features</text>
+<rect x="148" y="118" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="148" y="129" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="148" y="140" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="148" y="151" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="180" y="118" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="180" y="129" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="180" y="140" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="180" y="151" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="212" y="118" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="212" y="129" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="212" y="140" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="212" y="151" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="244" y="118" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="244" y="129" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="244" y="140" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="244" y="151" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="276" y="118" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="276" y="129" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="276" y="140" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="276" y="151" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="308" y="118" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="308" y="129" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="308" y="140" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="308" y="151" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="340" y="118" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="340" y="129" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="340" y="140" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="340" y="151" width="30" height="9" rx="2" fill="#234a75"/>
+<circle cx="429" cy="104" r="9" fill="#e2e8f0"/>
+<text x="429" y="107.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">3</text>
+<text x="443" y="108" font-size="11" fill="#FFCB3D" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$targets</text>
+<rect x="420" y="118" width="42" height="9" rx="2" fill="#FFCB3D"/>
+<rect x="420" y="129" width="42" height="9" rx="2" fill="#7a5a10"/>
+<rect x="420" y="140" width="42" height="9" rx="2" fill="#7a5a10"/>
+<rect x="420" y="151" width="42" height="9" rx="2" fill="#7a5a10"/>
+<circle cx="57" cy="184" r="9" fill="#e2e8f0"/>
+<text x="57" y="187.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">4</text>
+<text x="71" y="188" font-size="11" fill="#e2e8f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$original</text>
+<rect x="48" y="198" width="30" height="9" rx="2" fill="#64748b"/>
+<rect x="48" y="209" width="30" height="9" rx="2" fill="#3d4b5f"/>
+<rect x="48" y="220" width="30" height="9" rx="2" fill="#3d4b5f"/>
+<rect x="48" y="231" width="30" height="9" rx="2" fill="#3d4b5f"/>
+<rect x="80" y="198" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="80" y="209" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="80" y="220" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="80" y="231" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="112" y="198" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="112" y="209" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="112" y="220" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="112" y="231" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="144" y="198" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="144" y="209" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="144" y="220" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="144" y="231" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="176" y="198" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="176" y="209" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="176" y="220" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="176" y="231" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="208" y="198" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="208" y="209" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="208" y="220" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="208" y="231" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="240" y="198" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="240" y="209" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="240" y="220" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="240" y="231" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="272" y="198" width="30" height="9" rx="2" fill="#2f73be"/>
+<rect x="272" y="209" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="272" y="220" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="272" y="231" width="30" height="9" rx="2" fill="#234a75"/>
+<rect x="304" y="198" width="30" height="9" rx="2" fill="#FFCB3D"/>
+<rect x="304" y="209" width="30" height="9" rx="2" fill="#7a5a10"/>
+<rect x="304" y="220" width="30" height="9" rx="2" fill="#7a5a10"/>
+<rect x="304" y="231" width="30" height="9" rx="2" fill="#7a5a10"/>
+<circle cx="357" cy="184" r="9" fill="#e2e8f0"/>
+<text x="357" y="187.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">5</text>
+<text x="371" y="188" font-size="11" fill="#e2e8f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$headers</text>
+<text x="348" y="207" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">"car_name"</text>
+<text x="348" y="221" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">"cylinders"</text>
+<text x="348" y="235" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">"displacement"  ...</text>
+<rect x="36" y="262" width="300" height="156" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="57" cy="280" r="9" fill="#e2e8f0"/>
+<text x="57" y="283.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">6</text>
+<text x="72" y="284" font-size="11.5" fill="#e2e8f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">auto$variables</text>
+<text x="48" y="308" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">name</text>
+<text x="136" y="308" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">role</text>
+<text x="206" y="308" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">type</text>
+<path d="M48 315 H324" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="48" y="332" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">displacement</text>
+<text x="136" y="332" font-size="10.5" fill="#8fc3f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Feature</text>
+<text x="206" y="332" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Continuous</text>
+<text x="48" y="352" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">mpg</text>
+<text x="136" y="352" font-size="10.5" fill="#FFCB3D" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Target</text>
+<text x="206" y="352" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Continuous</text>
+<text x="48" y="372" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">cylinders</text>
+<text x="136" y="372" font-size="10.5" fill="#8fc3f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Feature</text>
+<text x="206" y="372" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Integer</text>
+<text x="48" y="392" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">...</text>
+<text x="48" y="410" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">car_name</text>
+<text x="136" y="410" font-size="10.5" fill="#cbd5e1" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">ID</text>
+<text x="206" y="410" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Categorical</text>
+<rect x="348" y="262" width="196" height="156" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<circle cx="369" cy="280" r="9" fill="#e2e8f0"/>
+<text x="369" y="283.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">7</text>
+<text x="384" y="284" font-size="11.5" fill="#e2e8f0" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">auto$metadata</text>
+<text x="360" y="308" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$name</text>
+<text x="360" y="321" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  "Auto MPG"</text>
+<text x="360" y="335" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$num_instances</text>
+<text x="360" y="348" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  398</text>
+<text x="360" y="362" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$tasks</text>
+<text x="360" y="375" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  "Regression"</text>
+<text x="360" y="389" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$dataset_doi</text>
+<text x="360" y="402" font-size="10.5" fill="#cbd5e1" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  "10.24432/C5859H"</text>
+<text x="584" y="46" font-size="13" fill="#94a3b8" font-weight="600">Parts of a fetched data set</text>
+<circle cx="593" cy="78" r="9" fill="#e2e8f0"/>
+<text x="593" y="81.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">1</text>
+<text x="612" y="82" font-size="12.5" fill="#e2e8f0" font-weight="600">ids</text>
+<text x="612" y="99" font-size="11.5" fill="#94a3b8">Columns that only label a row.</text>
+<text x="612" y="114" font-size="11.5" fill="#94a3b8">NULL if there are none.</text>
+<circle cx="593" cy="135" r="9" fill="#e2e8f0"/>
+<text x="593" y="138.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">2</text>
+<text x="612" y="139" font-size="12.5" fill="#e2e8f0" font-weight="600">features</text>
+<text x="612" y="156" font-size="11.5" fill="#94a3b8">Columns a model learns from.</text>
+<circle cx="593" cy="177" r="9" fill="#e2e8f0"/>
+<text x="593" y="180.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">3</text>
+<text x="612" y="181" font-size="12.5" fill="#e2e8f0" font-weight="600">targets</text>
+<text x="612" y="198" font-size="11.5" fill="#94a3b8">Columns a model predicts.</text>
+<text x="612" y="213" font-size="11.5" fill="#94a3b8">NULL if there are none.</text>
+<circle cx="593" cy="234" r="9" fill="#e2e8f0"/>
+<text x="593" y="237.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">4</text>
+<text x="612" y="238" font-size="12.5" fill="#e2e8f0" font-weight="600">original</text>
+<text x="612" y="255" font-size="11.5" fill="#94a3b8">Every column, as in UCI's file.</text>
+<circle cx="593" cy="276" r="9" fill="#e2e8f0"/>
+<text x="593" y="279.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">5</text>
+<text x="612" y="280" font-size="12.5" fill="#e2e8f0" font-weight="600">headers</text>
+<text x="612" y="297" font-size="11.5" fill="#94a3b8">The column names of original.</text>
+<circle cx="593" cy="318" r="9" fill="#e2e8f0"/>
+<text x="593" y="321.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">6</text>
+<text x="612" y="322" font-size="12.5" fill="#e2e8f0" font-weight="600">variables</text>
+<text x="612" y="339" font-size="11.5" fill="#94a3b8">One row per column: role, type,</text>
+<text x="612" y="354" font-size="11.5" fill="#94a3b8">meaning and missing values.</text>
+<circle cx="593" cy="375" r="9" fill="#e2e8f0"/>
+<text x="593" y="378.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">7</text>
+<text x="612" y="379" font-size="12.5" fill="#e2e8f0" font-weight="600">metadata</text>
+<text x="612" y="396" font-size="11.5" fill="#94a3b8">Where the data comes from:</text>
+<text x="612" y="411" font-size="11.5" fill="#94a3b8">authors, DOI, paper and more.</text>
+</svg>

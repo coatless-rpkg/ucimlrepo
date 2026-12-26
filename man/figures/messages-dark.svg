@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 477" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-label='What each message means and what to do. From both functions: Could not reach the UCI ML Repository means you are offline or the server is down, so try again later; answered with HTTP 503 means the server has a problem, so try again later. From fetch_ucirepo(): Dataset with name "heart" not found means UCI only finds a full name, so search with list_available_datasets(search = "heart"); Dataset with ID 2000 not found means no data set has that ID, so look it up in the list; "Diabetes" (id 34) has no data file to import means it is only on the UCI website, so open the page in the message. From list_available_datasets(): Subject area not recognized means UCI has no such area, so copy one from the list in the message; No UCI data sets for search "zzzz" means no name contains that text, so use a shorter one. Every message comes with an empty result, so a script keeps running.'>
+<defs>
+<filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1" stdDeviation="3" flood-opacity="0.3"/></filter>
+<marker id="tip" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L7 4 L0 7.5 z" fill="#64748b"/></marker>
+</defs>
+<text x="20" y="30" font-size="12" fill="#94a3b8" font-weight="600">You see</text>
+<text x="430" y="30" font-size="12" fill="#94a3b8" font-weight="600">What it means</text>
+<text x="640" y="30" font-size="12" fill="#94a3b8" font-weight="600">What to do</text>
+<path d="M20 40 H860" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="20" y="53" width="4" height="15" rx="0" fill="#4A7EC0"/>
+<text x="32" y="65" font-size="12" fill="#e2e8f0" font-weight="700">Either function</text>
+<text x="20" y="92" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Could not reach the UCI ML Repository.</text>
+<text x="430" y="92" font-size="12" fill="#cbd5e1">You are offline, or the</text>
+<text x="430" y="107" font-size="12" fill="#cbd5e1">server is down</text>
+<text x="640" y="92" font-size="12" fill="#e2e8f0">Try again later</text>
+<path d="M20 116 H860" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="20" y="136" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">The UCI ML Repository answered with</text>
+<text x="20" y="151" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">HTTP 503 (Service Unavailable) for ...</text>
+<text x="430" y="136" font-size="12" fill="#cbd5e1">The server has a problem</text>
+<text x="640" y="136" font-size="12" fill="#e2e8f0">Try again later</text>
+<path d="M20 160 H860" fill="none" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="177" width="4" height="15" rx="0" fill="#4A7EC0"/>
+<text x="32" y="189" font-size="12" fill="#e2e8f0" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">fetch_ucirepo()</text>
+<text x="20" y="216" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">... replied: Dataset with name "heart"</text>
+<text x="20" y="231" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">not found</text>
+<text x="430" y="216" font-size="12" fill="#cbd5e1">UCI only finds a name that</text>
+<text x="430" y="231" font-size="12" fill="#cbd5e1">matches in full</text>
+<text x="640" y="216" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">list_available_datasets(</text>
+<text x="640" y="231" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">  search = "heart")</text>
+<path d="M20 240 H860" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="20" y="260" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">... replied: Dataset with ID 2000 not found</text>
+<text x="430" y="260" font-size="12" fill="#cbd5e1">No data set has this ID</text>
+<text x="640" y="260" font-size="12" fill="#e2e8f0">Look it up in the list</text>
+<path d="M20 269 H860" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="20" y="289" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">"Diabetes" (id 34) has no data file</text>
+<text x="20" y="304" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">to import.</text>
+<text x="430" y="289" font-size="12" fill="#cbd5e1">It is only on the UCI</text>
+<text x="430" y="304" font-size="12" fill="#cbd5e1">website</text>
+<text x="640" y="289" font-size="12" fill="#e2e8f0">Open the page that the</text>
+<text x="640" y="304" font-size="12" fill="#e2e8f0">message links to</text>
+<path d="M20 313 H860" fill="none" stroke="#334155" stroke-width="1"/>
+<rect x="20" y="330" width="4" height="15" rx="0" fill="#4A7EC0"/>
+<text x="32" y="342" font-size="12" fill="#e2e8f0" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">list_available_datasets()</text>
+<text x="20" y="369" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">... replied: Subject area not recognized.</text>
+<text x="20" y="384" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">Valid subject areas: [biology, ...]</text>
+<text x="430" y="369" font-size="12" fill="#cbd5e1">UCI has no such area</text>
+<text x="640" y="369" font-size="12" fill="#e2e8f0">Copy one from the list</text>
+<text x="640" y="384" font-size="12" fill="#e2e8f0">in the message</text>
+<path d="M20 393 H860" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="20" y="413" font-size="11" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">No UCI data sets for search "zzzz"</text>
+<text x="430" y="413" font-size="12" fill="#cbd5e1">No name contains this text</text>
+<text x="640" y="413" font-size="12" fill="#e2e8f0">Search for less text, or</text>
+<text x="640" y="428" font-size="12" fill="#e2e8f0">leave out area</text>
+<path d="M20 437 H860" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="20" y="463" font-size="12" fill="#94a3b8">Every message comes with an empty result, so a script keeps running.</text>
+</svg>

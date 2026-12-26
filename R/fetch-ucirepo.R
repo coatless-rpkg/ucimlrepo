@@ -14,6 +14,8 @@
 #' @return
 #' A list with three parts. Printing it shows a short summary.
 #'
+#' \if{html}{\figure{fetched-data-set.svg}{options: class="only-light" style="width:100\%;background:white;border-radius:8px" alt="Parts of a fetched data set: data with ids, features, targets, original and headers; variables with one row per column; and metadata about where the data comes from"}\figure{fetched-data-set-dark.svg}{options: class="only-dark" style="width:100\%;display:none" alt=""}}
+#'
 #' - **data**: The data itself.
 #'   - **ids**: Data frame of the ID columns, or `NULL` if there are none.
 #'   - **features**: Data frame of the feature columns, or `NULL`.
