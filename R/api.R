@@ -40,7 +40,8 @@ uci_csv <- function(url) {
 
   df <- tryCatch({
     writeBin(httr2::resp_body_raw(resp), file)
-    utils::read.csv(file, check.names = FALSE)
+    # NaN is how UCI writes a missing value, also in columns of text.
+    utils::read.csv(file, check.names = FALSE, na.strings = c("NA", "NaN", ""))
   }, error = function(e) data.frame())
 
   if (nrow(df) == 0) {

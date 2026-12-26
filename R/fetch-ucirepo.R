@@ -39,7 +39,7 @@
 #'   - **target_col**: Names of the target columns.
 #'   - **index_col**: Names of the ID columns.
 #'   - **has_missing_values**: `"yes"` or `"no"`.
-#'   - **missing_values_symbol**: How UCI marks a missing value.
+#'   - **missing_values_symbol**: How the data file marks a missing value.
 #'   - **year_of_dataset_creation**: Year the data set was made.
 #'   - **last_updated**: Date of UCI's last change to the data set.
 #'   - **dataset_doi**: DOI of the data set.
@@ -69,6 +69,12 @@
 #'
 #' A download is given up once nothing has arrived for as many seconds as R's
 #' `timeout` option. To wait longer, use for example `options(timeout = 300)`.
+#'
+#' @section Missing values:
+#' UCI's files write `NaN` for a missing value, or leave the cell empty. Both are
+#' `NA` in the data frames, whether the column holds numbers or text. A few
+#' files, such as the one of Adult (id 2), use `?` instead. UCI does not declare
+#' it, so it stays as it is.
 #'
 #' @section Repeated column names:
 #' A few files use the same name for more than one column. `original` keeps those

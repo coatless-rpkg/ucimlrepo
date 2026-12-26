@@ -67,6 +67,18 @@ test_that("uci_csv() keeps column names as UCI sends them", {
   expect_equal(unlist(df, use.names = FALSE), 1:3)
 })
 
+test_that("uci_csv() reads a gap as NA, and nothing else", {
+  # UCI writes NaN for a missing value, in columns of text as well.
+  local_uci(csv = I("number,text,blank,code\n1,NaN,b,None\nNaN,yes,,-\n3,no,a,?\n"))
+
+  df <- uci_csv(csv_url)
+
+  expect_identical(df$number, c(1L, NA, 3L))
+  expect_identical(df$text, c(NA, "yes", "no"))
+  expect_identical(df$blank, c("b", NA, "a"))
+  expect_identical(df$code, c("None", "-", "?"))
+})
+
 test_that("uci_csv() reports a file without rows", {
   local_uci(csv = I("a,b\n"))
   expect_error(uci_csv(csv_url), "no data", class = "ucimlrepo_unavailable")

@@ -22,6 +22,11 @@
   (247) and Diabetic Retinopathy Debrecen (329), and all `targets` of Stock
   Portfolio Performance (390), which were copies of its features.
 
+- Missing values are `NA`. UCI writes them as `NaN`, which `fetch_ucirepo()` used
+  to return as the number `NaN`, or as the text `"NaN"` in a column of text,
+  where `is.na()` does not find it. An empty cell in a column of text is `NA`
+  now too.
+
 - `fetch_ucirepo()` gives a message and an empty result when the data file
   cannot be downloaded. It used to stop with "argument is of length zero".
 

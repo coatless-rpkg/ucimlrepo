@@ -45,7 +45,7 @@ answer for is \code{NULL}.
 \item \strong{target_col}: Names of the target columns.
 \item \strong{index_col}: Names of the ID columns.
 \item \strong{has_missing_values}: \code{"yes"} or \code{"no"}.
-\item \strong{missing_values_symbol}: How UCI marks a missing value.
+\item \strong{missing_values_symbol}: How the data file marks a missing value.
 \item \strong{year_of_dataset_creation}: Year the data set was made.
 \item \strong{last_updated}: Date of UCI's last change to the data set.
 \item \strong{dataset_doi}: DOI of the data set.
@@ -87,6 +87,14 @@ and no rows. In a script, \code{nrow(x$data$original) == 0} tells the two apart.
 
 A download is given up once nothing has arrived for as many seconds as R's
 \code{timeout} option. To wait longer, use for example \code{options(timeout = 300)}.
+}
+
+\section{Missing values}{
+
+UCI's files write \code{NaN} for a missing value, or leave the cell empty. Both are
+\code{NA} in the data frames, whether the column holds numbers or text. A few
+files, such as the one of Adult (id 2), use \verb{?} instead. UCI does not declare
+it, so it stays as it is.
 }
 
 \section{Repeated column names}{
