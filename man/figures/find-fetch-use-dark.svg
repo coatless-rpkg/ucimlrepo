@@ -6,21 +6,18 @@
 <g filter="url(#shadow)">
 <rect x="20" y="18" width="256" height="254" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
 </g>
-<path d="M21 24 a7 7 0 0 1 7 -6 h240 a7 7 0 0 1 7 6 l-1.6 -1.6 a7 7 0 0 0 -5 -1.4 h-239 a7 7 0 0 0 -5 1.4 z" fill="#4A7EC0"/>
 <circle cx="44" cy="48" r="9" fill="#e2e8f0"/>
 <text x="44" y="51.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">1</text>
 <text x="62" y="53" font-size="15" fill="#e2e8f0" font-weight="600">Find</text>
 <g filter="url(#shadow)">
 <rect x="312" y="18" width="256" height="254" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
 </g>
-<path d="M313 24 a7 7 0 0 1 7 -6 h240 a7 7 0 0 1 7 6 l-1.6 -1.6 a7 7 0 0 0 -5 -1.4 h-239 a7 7 0 0 0 -5 1.4 z" fill="#4A7EC0"/>
 <circle cx="336" cy="48" r="9" fill="#e2e8f0"/>
 <text x="336" y="51.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">2</text>
 <text x="354" y="53" font-size="15" fill="#e2e8f0" font-weight="600">Fetch</text>
 <g filter="url(#shadow)">
 <rect x="604" y="18" width="256" height="254" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
 </g>
-<path d="M605 24 a7 7 0 0 1 7 -6 h240 a7 7 0 0 1 7 6 l-1.6 -1.6 a7 7 0 0 0 -5 -1.4 h-239 a7 7 0 0 0 -5 1.4 z" fill="#4A7EC0"/>
 <circle cx="628" cy="48" r="9" fill="#e2e8f0"/>
 <text x="628" y="51.6" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">3</text>
 <text x="646" y="53" font-size="15" fill="#e2e8f0" font-weight="600">Use</text>
