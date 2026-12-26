@@ -18,9 +18,16 @@
 
 - `fetch_ucirepo()` returns the right columns when a file uses a column name more
   than once. It used to return the first of them each time. This changes the
-  `features` of Lymphography, Parkinsons, Istanbul Stock Exchange and Diabetic
-  Retinopathy Debrecen, and all `targets` of Stock Portfolio Performance, which
-  were copies of its features.
+  `features` of Parkinsons, Istanbul Stock Exchange and Diabetic Retinopathy
+  Debrecen, and all `targets` of Stock Portfolio Performance, which were copies of
+  its features.
+
+- `fetch_ucirepo()` warns when rows have more or fewer values than the file has
+  column names, because some values may then be under the wrong name. Affected are
+  Cylinder Bands, Echocardiogram, Hayes-Roth, Lenses and Lymphography, which used
+  to come without a warning. Chess (King-Rook vs. King-Pawn), Statlog (Shuttle) and
+  Gas Sensor Array Drift at Different Concentrations can be fetched now. They used
+  to stop with "argument is of length zero".
 
 - Missing values are `NA`. UCI writes them as `NaN`, which `fetch_ucirepo()` used
   to return as the number `NaN`, or as the text `"NaN"` in a column of text,

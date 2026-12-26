@@ -79,6 +79,43 @@ test_that("uci_csv() reads a gap as NA, and nothing else", {
   expect_identical(df$code, c("None", "-", "?"))
 })
 
+test_that("uci_csv() warns when rows and column names do not match", {
+  # A name is missing, as in Lenses (id 58).
+  local_uci(csv = I("id,age,class\n7,1,3,2\n8,1,1,3\n"))
+  expect_warning(df <- uci_csv(csv_url), "names 3 columns, but 2 of its 2 rows")
+  expect_equal(df, data.frame(id = 7:8, age = 1, class = c(3, 1), V4 = 2:3))
+
+  # Two are missing, as in Statlog (Shuttle) (id 148).
+  local_uci(csv = I("a,b\n1,2,3,4\n"))
+  expect_warning(df <- uci_csv(csv_url), "names 2 columns, but 1 of its 1 rows")
+  expect_equal(df, data.frame(a = 1, b = 2, V3 = 3, V4 = 4))
+
+  # There is a name too many, as in Lymphography (id 63).
+  local_uci(csv = I("a,b,c\n1,2\n3,4\n"))
+  expect_warning(df <- uci_csv(csv_url), "names 3 columns, but 2 of its 2 rows")
+  expect_equal(df, data.frame(a = c(1, 3), b = c(2, 4), c = NA))
+})
+
+test_that("uci_csv() keeps a row with too many values in one piece", {
+  # As in Echocardiogram (id 38), where it is row 50.
+  local_uci(csv = I(paste(c("a,b", rep("1,2", 6), "3,4,5"), collapse = "\n")))
+
+  expect_warning(df <- uci_csv(csv_url), "names 2 columns, but 1 of its 7 rows")
+
+  expect_equal(nrow(df), 7)
+  expect_equal(unlist(df[7, ], use.names = FALSE), 3:5)
+})
+
+test_that("uci_csv() accepts line breaks in quotes, blank lines and gaps", {
+  local_uci(csv = I('"a\nb",c\n"1, 2",3\n"4\n5",\n\n6,#7\n'))
+
+  expect_silent(df <- uci_csv(csv_url))
+
+  expect_identical(names(df), c("a\nb", "c"))
+  expect_identical(df[[1]], c("1, 2", "4\n5", "6"))
+  expect_identical(df$c, c("3", NA, "#7"))
+})
+
 test_that("uci_csv() reports a file without rows", {
   local_uci(csv = I("a,b\n"))
   expect_error(uci_csv(csv_url), "no data", class = "ucimlrepo_unavailable")

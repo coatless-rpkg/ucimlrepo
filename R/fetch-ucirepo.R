@@ -81,6 +81,14 @@
 #' names. Within `features` or `targets`, later copies get a number, such as
 #' `MDVP:Jitter` and `MDVP:Jitter.1`.
 #'
+#' @section Rows that do not match the column names:
+#' In a few files, such as the one of Lenses (id 58), rows have more or fewer
+#' values than the file has column names. You get all values and a warning,
+#' because some of them may be under the wrong name. Names go to the columns from
+#' the left, and a column without one is called `V6`, for example. To put the
+#' names right, compare `original` with `metadata$additional_info$variable_info`,
+#' where UCI often describes the columns in order.
+#'
 #' @seealso [list_available_datasets()] to find a data set.
 #'
 #' @export

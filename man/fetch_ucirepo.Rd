@@ -104,6 +104,16 @@ names. Within \code{features} or \code{targets}, later copies get a number, such
 \code{MDVP:Jitter} and \code{MDVP:Jitter.1}.
 }
 
+\section{Rows that do not match the column names}{
+
+In a few files, such as the one of Lenses (id 58), rows have more or fewer
+values than the file has column names. You get all values and a warning,
+because some of them may be under the wrong name. Names go to the columns from
+the left, and a column without one is called \code{V6}, for example. To put the
+names right, compare \code{original} with \code{metadata$additional_info$variable_info},
+where UCI often describes the columns in order.
+}
+
 \examples{
 # Fetch by name
 iris_uci <- fetch_ucirepo(name = "iris")

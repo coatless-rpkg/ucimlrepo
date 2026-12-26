@@ -116,7 +116,11 @@ subset(bikes$variables, role == "Other")
 
 **Question marks.** A few files, such as the one of Adult (id 2), have a `?` where a value is missing. UCI does not declare it, so it stays, and a column of numbers with a `?` in it comes back as text. `type.convert(x, na.strings = "?", as.is = TRUE)` puts both right for a data frame `x`.
 
-**A warning about variables that are not in the data file.** UCI describes a column that its file does not have. The columns that it does have are not affected.
+**A warning about rows with more or fewer values.** In a few files, such as the
+one of Lenses (id 58), the rows do not match the column names. You get all values,
+but some may be under the wrong name, and a column without a name is called `V6`,
+for example. Compare them with `metadata$additional_info$variable_info` before you
+use them.
 
 ---
 

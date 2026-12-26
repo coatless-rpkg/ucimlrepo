@@ -37,18 +37,53 @@ uci_csv <- function(url) {
 
   file <- tempfile(fileext = ".csv")
   on.exit(unlink(file))
+  writeBin(if (httr2::resp_has_body(resp)) httr2::resp_body_raw(resp) else raw(), file)
 
-  df <- tryCatch({
-    writeBin(httr2::resp_body_raw(resp), file)
-    # NaN is how UCI writes a missing value, also in columns of text.
-    utils::read.csv(file, check.names = FALSE, na.strings = c("NA", "NaN", ""))
-  }, error = function(e) data.frame())
-
+  df <- tryCatch(read_csv_rows(file), error = function(e) {
+    uci_unavailable("Could not read ", url, "\n", conditionMessage(e))
+  })
   if (nrow(df) == 0) {
     uci_unavailable("There is no data to read in ", url)
   }
 
   df
+}
+
+# Read a CSV file whose rows may have more or fewer values than its header has
+# names. `read.csv()` alone takes the first column as row names, breaks a long
+# row in two, or fails. Here a value stays in its row and its place. Names go to
+# the columns from the left, and a column without one is called `V7`, for example.
+read_csv_rows <- function(file) {
+  # A row with line breaks in quotes counts as NA up to its last line.
+  values <- utils::count.fields(file, sep = ",", quote = "\"", comment.char = "")
+  values <- values[!is.na(values)][-1]
+  if (length(values) == 0) {
+    return(data.frame())
+  }
+
+  con <- file(file, "r")
+  on.exit(close(con))
+  header <- scan(con, "", sep = ",", quote = "\"", nlines = 1, strip.white = TRUE, quiet = TRUE)
+
+  mismatched <- sum(values != length(header))
+  if (mismatched > 0) {
+    warning(
+      "The data file names ", length(header), " columns, but ", mismatched, " of its ",
+      length(values), " rows have more or fewer values.\n",
+      "Some values may be in the wrong column.",
+      call. = FALSE
+    )
+  }
+
+  # Continues after the header. NaN is how UCI writes a missing value, also in
+  # columns of text.
+  utils::read.csv(
+    con,
+    header = FALSE,
+    col.names = c(header, paste0("V", seq_len(max(values, length(header))))[-seq_along(header)]),
+    check.names = FALSE,
+    na.strings = c("NA", "NaN", "")
+  )
 }
 
 uci_perform <- function(req) {
