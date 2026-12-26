@@ -46,7 +46,7 @@ test_that("a server that never answers is given up on after the `timeout` option
   skip_on_cran()
   port <- 49152L + Sys.getpid() %% 10000L
   silent <- serverSocket(port)
-  on.exit(close(silent))
+  on.exit(close(silent), add = TRUE)
   old <- options(timeout = 1)
   on.exit(options(old), add = TRUE)
 

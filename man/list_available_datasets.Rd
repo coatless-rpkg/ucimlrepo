@@ -2,33 +2,60 @@
 % Please edit documentation in R/list-available-datasets.R
 \name{list_available_datasets}
 \alias{list_available_datasets}
-\title{List Available Datasets from UCI ML Repository}
+\title{List the Data Sets That Can Be Fetched}
 \usage{
 list_available_datasets(filter, search, area)
 }
 \arguments{
-\item{filter}{Character. Optional query to filter available datasets based on a label.}
+\item{filter}{Character. A selection made by UCI: \code{"python"}, the default, for
+everything that can be imported, or \code{"aim-ahead"} for health data sets
+picked for the AIM-AHEAD program.}
 
-\item{search}{Character. Optional query to search for available datasets by name.}
+\item{search}{Character. Text to look for in the names. Part of a name is
+enough, and upper and lower case do not matter.}
 
-\item{area}{Character. Optional query to filter available datasets based on subject area.}
+\item{area}{Character. A subject area: \code{"biology"}, \code{"business"},
+\code{"climate and environment"}, \code{"computer science"}, \code{"engineering"},
+\code{"games"}, \code{"health and medicine"}, \code{"law"}, \code{"physics and chemistry"},
+\code{"social science"} or \code{"other"}.}
 }
 \value{
-A data frame containing the list of available datasets
-with columns of:
+A data frame with one row per data set:
 \itemize{
-\item \strong{id}: Integer ID for the data set.
-\item \strong{name}: Name of Dataset
-\item \strong{url}: Download location of the data set
+\item \strong{id}: Integer. ID of the data set, for use in \code{\link[=fetch_ucirepo]{fetch_ucirepo()}}.
+\item \strong{name}: Character. Name of the data set.
+\item \strong{url}: Character. Address of the data file.
 }
 
-In the event the search fails, the data frame returned will be empty.
+With \code{filter = "aim-ahead"} it also has a \strong{description} and the address of
+an example in Python, \strong{demo_notebook}.
+
+If UCI cannot be reached, does not know the \code{filter} or \code{area}, or has no
+match, you get a message that says which, and a data frame without rows.
 }
 \description{
-Prints a list of datasets that can be imported via the \code{fetch_ucirepo} function.
+Lists the data sets in the UCI ML Repository that \code{\link[=fetch_ucirepo]{fetch_ucirepo()}} can
+import. These are about a third of the repository. The others have no single
+data file and are only on the UCI website.
+}
+\details{
+Without arguments you get all of them. Arguments narrow the list down and can
+be combined.
 }
 \examples{
-list_available_datasets(search = "iris")
+# Search by name
+list_available_datasets(search = "heart")
+
+# List a subject area
 list_available_datasets(area = "social science")
-list_available_datasets(filter = "python") # Required for now...
+
+# Combine the two
+list_available_datasets(search = "wine", area = "business")
+
+# Without arguments, the list holds everything that can be fetched
+available <- list_available_datasets()
+nrow(available)
+}
+\seealso{
+\code{\link[=fetch_ucirepo]{fetch_ucirepo()}} to import a data set from the list.
 }

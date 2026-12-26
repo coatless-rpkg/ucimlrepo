@@ -22,7 +22,7 @@ test_that("the list can be sorted and saved", {
   expect_equal(sets[order(sets$name), "id"][1:2], c(381, 155))
 
   file <- tempfile(fileext = ".csv")
-  on.exit(unlink(file))
+  on.exit(unlink(file), add = TRUE)
   write.csv(sets, file, row.names = FALSE)
   expect_equal(read.csv(file)$name, sets$name)
 })

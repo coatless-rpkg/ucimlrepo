@@ -1,3 +1,42 @@
+# ucimlrepo (development version)
+
+## New features
+
+- Printing a fetched data set shows its size, the columns of each role, and
+  where to find the rest. Printing iris used to take 638 lines.
+
+- Messages say what went wrong. They pass on UCI's own explanation, such as the
+  list of valid subject areas, and tell a data set that does not exist from one
+  that has no file to import. An unknown name points to
+  `list_available_datasets()`, because UCI only finds a name that matches in
+  full.
+
+- A download is given up once nothing has arrived for as many seconds as R's
+  `timeout` option, so a server that goes quiet no longer blocks a script.
+
+## Bug fixes
+
+- `fetch_ucirepo()` returns the right columns when a file uses a column name more
+  than once. It used to return the first of them each time. This changes the
+  `features` of Lymphography (63), Parkinsons (174), Istanbul Stock Exchange
+  (247) and Diabetic Retinopathy Debrecen (329), and all `targets` of Stock
+  Portfolio Performance (390), which were copies of its features.
+
+- `fetch_ucirepo()` gives a message and an empty result when the data file
+  cannot be downloaded. It used to stop with "argument is of length zero".
+
+- `list_available_datasets()` returns plain columns, `id` as an integer and the
+  others as text. They were lists, so sorting by name or saving the result with
+  `write.csv()` failed.
+
+- The printed list keeps each data set on one line, and part of a list can be
+  printed too.
+
+## Documentation
+
+- The help pages describe R data frames and the fields that UCI really sends.
+  They also no longer say that part of a name is enough for `fetch_ucirepo()`.
+
 # ucimlrepo 0.0.2
 
 ## Features

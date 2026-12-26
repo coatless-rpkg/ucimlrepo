@@ -2,92 +2,114 @@
 % Please edit documentation in R/fetch-ucirepo.R
 \name{fetch_ucirepo}
 \alias{fetch_ucirepo}
-\title{Fetch UCI ML Repository Dataset}
+\title{Fetch a Data Set from the UCI ML Repository}
 \usage{
 fetch_ucirepo(name, id)
 }
 \arguments{
-\item{name}{Character. Dataset name, or substring of name.}
+\item{name}{Character. Full name of the data set, such as \code{"iris"}. Upper and
+lower case do not matter. To search for part of a name, use
+\code{\link[=list_available_datasets]{list_available_datasets()}}.}
 
-\item{id}{Integer. Dataset ID for UCI ML Repository.}
+\item{id}{Integer. ID of the data set, such as \code{53}. It is in the \code{id} column
+of \code{\link[=list_available_datasets]{list_available_datasets()}} and in the address of the data set's page.}
 }
 \value{
-A list containing dataset metadata, dataframes, and variable info in its properties.
+A list with three parts. Printing it shows a short summary.
 \itemize{
-\item \strong{data}: Contains dataset matrices as pandas dataframes
+\item \strong{data}: The data itself.
 \itemize{
-\item \strong{ids}: Dataframe of ID columns
-\item \strong{features}: Dataframe of feature columns
-\item \strong{targets}: Dataframe of target columns
-\item \strong{original}: Dataframe consisting of all IDs, features, and targets
-\item \strong{headers}: List of all variable names/headers
+\item \strong{ids}: Data frame of the ID columns, or \code{NULL} if there are none.
+\item \strong{features}: Data frame of the feature columns, or \code{NULL}.
+\item \strong{targets}: Data frame of the target columns, or \code{NULL}.
+\item \strong{original}: Data frame of all columns, as they are in UCI's file.
+\item \strong{headers}: Column names of \code{original}.
 }
-\item \strong{metadata}: Contains metadata information about the dataset.
+\item \strong{metadata}: What UCI records about the data set. A field UCI has no
+answer for is \code{NULL}.
 \itemize{
-\item \strong{uci_id}: Unique dataset identifier for UCI repository
-\item \strong{name}: Name of dataset on UCI repository
-\item \strong{repository_url}: Link to dataset webpage on the UCI repository
-\item \strong{data_url}: Link to raw data file
-\item \strong{abstract}: Short description of dataset
-\item \strong{area}: Subject area e.g. life science, business
-\item \strong{tasks}: Associated machine learning tasks e.g. classification, regression
-\item \strong{characteristics}: Dataset types e.g. multivariate, sequential
-\item \strong{num_instances}: Number of rows or samples
-\item \strong{num_features}: Number of feature columns
-\item \strong{feature_types}: Data types of features
-\item \strong{target_col}: Name of target column(s)
-\item \strong{index_col}: Name of index column(s)
-\item \strong{has_missing_values}: Whether the dataset contains missing values
-\item \strong{missing_values_symbol}: Indicates what symbol represents the missing entries (if the dataset has missing values)
-\item \strong{year_of_dataset_creation}: Year that data set was created
-\item \strong{dataset_doi}: DOI registered for dataset that links to UCI repo dataset page
-\item \strong{creators}: List of dataset creator names
-\item \strong{intro_paper}: Information about dataset's published introductory paper
-\item \strong{external_url}: URL to external dataset page. This field will only exist for linked datasets i.e. not hosted by UCI
-\item \strong{additional_info}: Descriptive free text about dataset
-\itemize{
-\item \strong{summary}: General summary
-\item \strong{purpose}: For what purpose was the dataset created?
-\item \strong{funded_by}: Who funded the creation of the dataset?
-\item \strong{instances_represent}: What do the instances in this dataset represent?
-\item \strong{recommended_data_splits}: Are there recommended data splits?
-\item \strong{sensitive_data}: Does the dataset contain data that might be considered sensitive in any way?
-\item \strong{preprocessing_description}: Was there any data preprocessing performed?
-\item \strong{variable_info}: Additional free text description for variables
-\item \strong{citation}: Citation Requests/Acknowledgements
+\item \strong{uci_id}: ID of the data set.
+\item \strong{name}: Name of the data set.
+\item \strong{repository_url}: Address of its page on the UCI website.
+\item \strong{data_url}: Address of the data file.
+\item \strong{abstract}: Short description.
+\item \strong{area}: Subject area, such as health and medicine.
+\item \strong{tasks}: Machine learning tasks, such as classification.
+\item \strong{characteristics}: Kinds of data, such as multivariate or time-series.
+\item \strong{num_instances}: Number of rows.
+\item \strong{num_features}: Number of feature columns.
+\item \strong{feature_types}: Types of the features, such as real or categorical.
+\item \strong{demographics}: Demographic traits among the variables, such as age.
+\item \strong{target_col}: Names of the target columns.
+\item \strong{index_col}: Names of the ID columns.
+\item \strong{has_missing_values}: \code{"yes"} or \code{"no"}.
+\item \strong{missing_values_symbol}: How UCI marks a missing value.
+\item \strong{year_of_dataset_creation}: Year the data set was made.
+\item \strong{last_updated}: Date of UCI's last change to the data set.
+\item \strong{dataset_doi}: DOI of the data set.
+\item \strong{creators}: Names of the people who made it.
+\item \strong{intro_paper}: Paper that introduced the data set, with \code{title},
+\code{authors}, \code{venue}, \code{year}, \code{DOI} and \code{URL} among its fields.
+\item \strong{external_url}: Address of the data set elsewhere. Only there for data
+sets that UCI links to.
+\item \strong{additional_info}: Longer texts: \code{summary}, \code{purpose}, \code{funded_by},
+\code{instances_represent}, \code{recommended_data_splits}, \code{sensitive_data},
+\code{preprocessing_description}, \code{variable_info} and \code{citation}.
 }
-}
-\item \strong{variables}: Contains variable details presented in a tabular/dataframe format
+\item \strong{variables}: Data frame with one row per variable. Every column is text,
+and \code{NA} where UCI has no answer.
 \itemize{
-\item \strong{name}: Variable name
-\item \strong{role}: Whether the variable is an ID, feature, or target
-\item \strong{type}: Data type e.g. categorical, integer, continuous
-\item \strong{demographic}: Indicates whether the variable represents demographic data
-\item \strong{description}: Short description of variable
-\item \strong{units}: Variable units for non-categorical data
-\item \strong{missing_values}: Whether there are missing values in the variable's column
+\item \strong{name}: Name of the variable, which is its column in \code{original}.
+\item \strong{role}: \code{"ID"}, \code{"Feature"}, \code{"Target"} or \code{"Other"}. Variables in the
+role \code{"Other"} are only in \code{original}.
+\item \strong{type}: Such as \code{"Continuous"}, \code{"Integer"} or \code{"Categorical"}.
+\item \strong{demographic}: Demographic trait it records, such as \code{"Age"}.
+\item \strong{description}: What the variable means, often with the codes it uses.
+\item \strong{units}: Unit of measurement.
+\item \strong{missing_values}: \code{"yes"} or \code{"no"}.
 }
 }
 }
 \description{
-Loads a dataset from the UCI ML Repository, including the dataframes and
-metadata information.
+Downloads one data set and returns it as data frames, together with what UCI
+records about the data set and about each of its variables.
 }
 \details{
-Only provide name or id, not both.
+Give either \code{name} or \code{id}, not both.
 }
+\section{When nothing can be fetched}{
+
+If UCI cannot be reached, does not have the data set, or has no file to import
+for it, you get a message that says which, and a result with the same parts
+and no rows. In a script, \code{nrow(x$data$original) == 0} tells the two apart.
+
+A download is given up once nothing has arrived for as many seconds as R's
+\code{timeout} option. To wait longer, use for example \code{options(timeout = 300)}.
+}
+
+\section{Repeated column names}{
+
+A few files use the same name for more than one column. \code{original} keeps those
+names. Within \code{features} or \code{targets}, later copies get a number, such as
+\code{MDVP:Jitter} and \code{MDVP:Jitter.1}.
+}
+
 \examples{
-# Access Data by Name
-iris_dl <- fetch_ucirepo(name = "iris")
+# Fetch by name
+iris_uci <- fetch_ucirepo(name = "iris")
+iris_uci
 
-# Access original data
-iris_uci <- iris_dl$data$original
+# All columns, or only those of one role
+head(iris_uci$data$original)
+head(iris_uci$data$features)
+head(iris_uci$data$targets)
 
-# Access features and targets
-iris_features <- iris_dl$data$features
-iris_targets <- iris_dl$data$targets
+# What each column means
+iris_uci$variables
 
-# Access Data by ID
-iris_dl <- fetch_ucirepo(id = 53)
-
+# Fetch the same data set by ID
+iris_uci <- fetch_ucirepo(id = 53)
+}
+\seealso{
+\code{\link[=list_available_datasets]{list_available_datasets()}} to find a data set.
 }

@@ -39,7 +39,7 @@
 #'   - **has_missing_values**: `"yes"` or `"no"`.
 #'   - **missing_values_symbol**: How UCI marks a missing value.
 #'   - **year_of_dataset_creation**: Year the data set was made.
-#'   - **last_updated**: Date of the last change to the data set's page.
+#'   - **last_updated**: Date of UCI's last change to the data set.
 #'   - **dataset_doi**: DOI of the data set.
 #'   - **creators**: Names of the people who made it.
 #'   - **intro_paper**: Paper that introduced the data set, with `title`,
