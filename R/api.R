@@ -25,7 +25,7 @@ uci_json <- function(url, query = list()) {
     )
   }
   if (reply$status != 200) {
-    uci_unavailable("The UCI ML Repository replied: ", reply$message)
+    uci_unavailable("The UCI ML Repository replied: ", reply$message, status = reply$status)
   }
 
   reply$data
@@ -77,8 +77,9 @@ uci_perform <- function(req) {
   resp
 }
 
-uci_unavailable <- function(...) {
-  stop(errorCondition(paste0(...), class = "ucimlrepo_unavailable"))
+# `status` is the one in the body of UCI's reply, when there is one.
+uci_unavailable <- function(..., status = NULL) {
+  stop(errorCondition(paste0(...), class = "ucimlrepo_unavailable", status = status))
 }
 
 # The value of `expr`, or `empty` with a message when UCI is unavailable.
@@ -87,4 +88,17 @@ or_empty <- function(expr, empty) {
     message(conditionMessage(e))
     invisible(empty)
   })
+}
+
+# Records of a JSON reply as a data frame of text. UCI sends null for a gap.
+text_table <- function(records) {
+  fields <- unique(unlist(lapply(records, names)))
+  columns <- lapply(fields, function(field) {
+    vapply(records, function(record) {
+      value <- record[[field]]
+      if (is.null(value)) NA_character_ else toString(value)
+    }, character(1))
+  })
+  names(columns) <- fields
+  as.data.frame(columns)
 }
