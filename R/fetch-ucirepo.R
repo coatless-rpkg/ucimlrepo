@@ -135,7 +135,6 @@ empty_fetch_response <- function() {
 #' Only provide name or id, not both.
 #'
 #'
-#' @include constants.R
 #' @export
 #' @examples
 #' # Access Data by Name
@@ -179,7 +178,7 @@ fetch_ucirepo <- function(name, id) {
 
   # Fetch metadata from API
   response <- try({
-    httr2::request(API_BASE_URL) |>
+    httr2::request(API_DATASET_URL) |>
       httr2::req_url_query(!!!query_params) |>
       httr2::req_perform()
   })

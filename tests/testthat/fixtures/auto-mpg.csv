@@ -1,0 +1,11 @@
+car_name,cylinders,displacement,horsepower,weight,acceleration,model_year,origin,mpg
+"chevrolet,chevelle,malibu",8,307,130,3504,12,70,1,18
+"buick,skylark,320",8,350,165,3693,11.5,70,1,15
+"plymouth,satellite",8,318,150,3436,11,70,1,18
+"amc,rebel,sst",8,304,150,3433,12,70,1,16
+"ford,torino",8,302,140,3449,10.5,70,1,17
+"ford,galaxie,500",8,429,198,4341,10,70,1,15
+"chevrolet,impala",8,454,220,4354,9,70,1,14
+"plymouth,fury,iii",8,440,215,4312,8.5,70,1,14
+"pontiac,catalina",8,455,225,4425,10,70,1,14
+"amc,ambassador,dpl",8,390,190,3850,8.5,70,1,15

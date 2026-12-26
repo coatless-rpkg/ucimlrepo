@@ -45,7 +45,6 @@ empty_search_response <- function() {
 #'
 #' In the event the search fails, the data frame returned will be empty.
 #'
-#' @include constants.R
 #' @export
 #' @examples
 #' list_available_datasets(search = "iris")
