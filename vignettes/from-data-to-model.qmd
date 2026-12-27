@@ -37,7 +37,10 @@ heart
 The file has only numbers, also for something like the type of chest pain. As a number, type 4 would count as four times type 1. `variables` says which columns are categories.
 
 ```{r}
-categories <- with(heart$variables, name[role == "Feature" & type == "Categorical"])
+categories <- with(
+  heart$variables,
+  name[role == "Feature" & type == "Categorical"]
+)
 categories
 
 patients <- heart$data$features

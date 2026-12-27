@@ -85,7 +85,8 @@ The other fields are enough for a citation.
 
 ```{r}
 with(auto$metadata, cat(
-  paste0(toString(creators), " (", year_of_dataset_creation, "). ", name, " [Dataset]."),
+  paste0(toString(creators), " (", year_of_dataset_creation, ")."),
+  paste0(name, " [Dataset]."),
   "UCI Machine Learning Repository.",
   paste0("https://doi.org/", dataset_doi),
   sep = "\n"
