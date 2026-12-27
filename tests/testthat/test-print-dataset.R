@@ -27,6 +27,25 @@ test_that("printing cuts a long list and names the columns that have no role", {
   expect_match(output, "61 columns: all of the above and timedelta", fixed = TRUE)
 })
 
+test_that("printing names a column that UCI does not list", {
+  # As Case_ID in Glioma Grading (id 759).
+  rows <- readLines(test_path("fixtures", "auto-mpg.csv"))
+  with_id <- paste0(c("Case_ID", seq_along(rows[-1])), ",", rows, collapse = "\n")
+  local_uci(json = "auto-mpg.json", csv = I(with_id))
+
+  output <- capture.output(print(fetch_ucirepo(id = 9)))
+
+  expect_match(output, "10 columns: all of the above and Case_ID", fixed = TRUE, all = FALSE)
+})
+
+test_that("printing works where numbers have a decimal comma", {
+  old <- options(OutDec = ",")
+  on.exit(options(old), add = TRUE)
+  expect_silent(rows <- count(12345, "row"))
+  expect_equal(rows, "12,345 rows")
+  expect_silent(shorten(as.character(1:12345)))
+})
+
 test_that("printing says when a role has no columns", {
   local_uci(json = "gender-by-name.json", csv = "gender-by-name.csv")
 

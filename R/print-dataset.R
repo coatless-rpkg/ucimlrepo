@@ -6,7 +6,9 @@ print.ucimlrepo_dataset <- function(x, ...) {
   }
 
   original <- x$data$original
-  without_role <- x$variables$name[x$variables$role %in% "Other"]
+  # Also columns that UCI does not list, or that have no name in the file.
+  with_role <- x$variables$name[x$variables$role %in% c("ID", "Feature", "Target")]
+  without_role <- names(original)[!trimws(names(original)) %in% with_role]
 
   cat("UCI data set ", x$metadata$uci_id, ": ", x$metadata$name, "\n", sep = "")
   cat(count(nrow(original), "row"), ", ", count(ncol(original), "column"), "\n\n", sep = "")
@@ -36,13 +38,17 @@ list_columns <- function(df) {
 
 count <- function(n, noun) {
   if (is.null(n)) n <- 0
-  paste0(format(n, big.mark = ","), " ", noun, if (n != 1) "s")
+  paste0(big_number(n), " ", noun, if (n != 1) "s")
 }
 
 shorten <- function(names, max = 8) {
   if (length(names) <= max) {
     return(toString(names))
   }
-  more <- format(length(names) - max, big.mark = ",")
-  paste(toString(names[seq_len(max)]), "and", more, "more")
+  paste(toString(names[seq_len(max)]), "and", big_number(length(names) - max), "more")
+}
+
+# The decimal mark is set because format() warns when it is a comma too.
+big_number <- function(n) {
+  format(n, big.mark = ",", decimal.mark = ".")
 }
