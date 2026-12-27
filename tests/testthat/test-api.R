@@ -1,6 +1,14 @@
 dataset_url <- "https://archive.ics.uci.edu/api/dataset"
 csv_url <- "https://archive.ics.uci.edu/static/public/9/data.csv"
 
+# A real request to this computer, also where the environment names a proxy.
+request_here <- function(port) {
+  old <- Sys.getenv("no_proxy")
+  on.exit(Sys.setenv(no_proxy = old))
+  Sys.setenv(no_proxy = "127.0.0.1")
+  uci_json(paste0("http://127.0.0.1:", port, "/"))
+}
+
 test_that("uci_json() sends the query and returns the data of the reply", {
   uci <- local_uci(json = "auto-mpg.json")
 
@@ -24,8 +32,11 @@ test_that("uci_json() reports a reply that is not JSON", {
   expect_error(uci_json(dataset_url), "unexpected reply", class = "ucimlrepo_unavailable")
 })
 
-test_that("uci_json() reports JSON without a status", {
+test_that("uci_json() reports JSON without a status or without data", {
   local_uci(json = I('"hello"'))
+  expect_error(uci_json(dataset_url), "unexpected reply", class = "ucimlrepo_unavailable")
+
+  local_uci(json = I('{"status": 200, "statusText": "OK"}'))
   expect_error(uci_json(dataset_url), "unexpected reply", class = "ucimlrepo_unavailable")
 })
 
@@ -37,9 +48,16 @@ test_that("an HTTP error names the status and the address", {
 })
 
 test_that("a refused connection is reported with its reason", {
-  # A real request: nothing listens on port 9 of this computer.
-  expect_error(uci_json("http://127.0.0.1:9/"), "Could not reach.*127\\.0\\.0\\.1",
+  # Nothing listens on port 9.
+  expect_error(request_here(9), "Could not reach.*127\\.0\\.0\\.1",
     class = "ucimlrepo_unavailable")
+})
+
+test_that("the `timeout` option can be Inf", {
+  old <- options(timeout = Inf)
+  on.exit(options(old), add = TRUE)
+  # The closed port is what stops this request, not the option.
+  expect_error(request_here(9), "127\\.0\\.0\\.1", class = "ucimlrepo_unavailable")
 })
 
 test_that("a server that never answers is given up on after the `timeout` option", {
@@ -51,20 +69,33 @@ test_that("a server that never answers is given up on after the `timeout` option
   on.exit(options(old), add = TRUE)
 
   took <- system.time(
-    expect_error(uci_json(paste0("http://127.0.0.1:", port, "/")), "Could not reach",
-      class = "ucimlrepo_unavailable")
+    expect_error(request_here(port), "Could not reach", class = "ucimlrepo_unavailable")
   )
   expect_lt(took[["elapsed"]], 20)
 })
 
 test_that("uci_csv() keeps column names as UCI sends them", {
-  uci <- local_uci(csv = I("a b,x,x\n1,2,3\n"))
+  uci <- local_uci(csv = I("a b,x,x,NA\n1,2,3,4\n"))
 
   df <- uci_csv(csv_url)
 
   expect_equal(uci$urls, csv_url)
-  expect_equal(names(df), c("a b", "x", "x"))
-  expect_equal(unlist(df, use.names = FALSE), 1:3)
+  expect_identical(names(df), c("a b", "x", "x", "NA"))
+  expect_equal(unlist(df, use.names = FALSE), 1:4)
+})
+
+test_that("uci_csv() reads UTF-8 in any session", {
+  # Files can start with a byte order mark, which is no part of the first name.
+  # In a UTF-8 session, R would skip the mark by itself.
+  old <- Sys.getlocale("LC_CTYPE")
+  on.exit(Sys.setlocale("LC_CTYPE", old), add = TRUE)
+  Sys.setlocale("LC_CTYPE", "C")
+  local_uci(csv = I("\ufeffname,price (\u00a5)\nZo\u00eb,2\n"))
+
+  df <- uci_csv(csv_url)
+
+  expect_identical(names(df), c("name", "price (\u00a5)"))
+  expect_identical(df$name, "Zo\u00eb")
 })
 
 test_that("uci_csv() reads a gap as NA, and nothing else", {
@@ -80,27 +111,44 @@ test_that("uci_csv() reads a gap as NA, and nothing else", {
 })
 
 test_that("uci_csv() warns when rows and column names do not match", {
-  # A name is missing, as in Lenses (id 58).
-  local_uci(csv = I("id,age,class\n7,1,3,2\n8,1,1,3\n"))
-  expect_warning(df <- uci_csv(csv_url), "names 3 columns, but 2 of its 2 rows")
-  expect_equal(df, data.frame(id = 7:8, age = 1, class = c(3, 1), V4 = 2:3))
-
-  # Two are missing, as in Statlog (Shuttle) (id 148).
-  local_uci(csv = I("a,b\n1,2,3,4\n"))
-  expect_warning(df <- uci_csv(csv_url), "names 2 columns, but 1 of its 1 rows")
-  expect_equal(df, data.frame(a = 1, b = 2, V3 = 3, V4 = 4))
+  # Two names are missing.
+  local_uci(csv = I("a,b\n1,2,3,4\n5,6,7,8\n"))
+  expect_warning(
+    df <- uci_csv(csv_url),
+    "match the 2 column names in the data file: 2 of 2.*without a name: V3, V4"
+  )
+  expect_equal(df, data.frame(a = c(1, 5), b = c(2, 6), V3 = c(3, 7), V4 = c(4, 8)))
 
   # There is a name too many, as in Lymphography (id 63).
   local_uci(csv = I("a,b,c\n1,2\n3,4\n"))
-  expect_warning(df <- uci_csv(csv_url), "names 3 columns, but 2 of its 2 rows")
+  expect_warning(df <- uci_csv(csv_url), "match the 3 column names in the data file: 2 of 2")
   expect_equal(df, data.frame(a = c(1, 3), b = c(2, 4), c = NA))
+})
+
+test_that("uci_csv() gives the last column to a target that is named last", {
+  variables <- data.frame(name = c("a", "b", "y"), role = c("Feature", "Feature", "Target"))
+
+  # A name is missing, as in Lenses (id 58).
+  local_uci(csv = I("a,b,y\n1,2,3,4\n5,6,7,8\n"))
+  expect_warning(df <- uci_csv(csv_url, variables), "without a name: V3")
+  expect_equal(df, data.frame(a = c(1, 5), b = c(2, 6), V3 = c(3, 7), y = c(4, 8)))
+
+  # No name is missing. The rows just end with a comma.
+  local_uci(csv = I("a,b,y\n1,2,3,\n5,6,7,\n"))
+  expect_warning(df <- uci_csv(csv_url, variables), "without a name: V4")
+  expect_equal(df$y, c(3, 7))
+
+  # Only one row is longer, as in Echocardiogram (id 38).
+  local_uci(csv = I("a,b,y\n1,2,3\n5,6,7,8\n"))
+  expect_warning(df <- uci_csv(csv_url, variables), "without a name: V4")
+  expect_equal(df$y, c(3, 7))
 })
 
 test_that("uci_csv() keeps a row with too many values in one piece", {
   # As in Echocardiogram (id 38), where it is row 50.
   local_uci(csv = I(paste(c("a,b", rep("1,2", 6), "3,4,5"), collapse = "\n")))
 
-  expect_warning(df <- uci_csv(csv_url), "names 2 columns, but 1 of its 7 rows")
+  expect_warning(df <- uci_csv(csv_url), "match the 2 column names in the data file: 1 of 7")
 
   expect_equal(nrow(df), 7)
   expect_equal(unlist(df[7, ], use.names = FALSE), 3:5)
@@ -122,4 +170,13 @@ test_that("uci_csv() reports a file without rows", {
 
   local_uci(csv = I(""))
   expect_error(uci_csv(csv_url), "no data", class = "ucimlrepo_unavailable")
+})
+
+test_that("uci_csv() reports a page that arrives in place of the data file", {
+  local_uci(csv = I("<!DOCTYPE html>\n<html>\n<p>Back soon, we hope</p>\n</html>\n"))
+  expect_error(
+    uci_csv(csv_url, data.frame(name = "mpg", role = "Target")),
+    "Could not read .*data\\.csv\nIt has none of the columns",
+    class = "ucimlrepo_unavailable"
+  )
 })

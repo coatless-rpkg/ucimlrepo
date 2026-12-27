@@ -14,7 +14,7 @@
 #' @return
 #' A list with three parts. Printing it shows a short summary.
 #'
-#' \if{html}{\figure{fetched-data-set.svg}{options: class="only-light" style="width:100\%;background:white;border-radius:8px" alt="Parts of a fetched data set: data with ids, features, targets, original and headers; variables with one row per column; and metadata about where the data comes from"}\figure{fetched-data-set-dark.svg}{options: class="only-dark" style="width:100\%;display:none" alt=""}}
+#' \if{html}{\figure{fetched-data-set.svg}{options: class="only-light" style="width:100\%;background:white;border-radius:8px" alt="Parts of a fetched data set: data with ids, features, targets, original and headers; variables with one row per column; and metadata about where the data comes from"}\figure{fetched-data-set-dark.svg}{options: class="only-dark" style="width:100\%;display:none" alt="Parts of a fetched data set: data with ids, features, targets, original and headers; variables with one row per column; and metadata about where the data comes from"}}
 #'
 #' - **data**: The data itself.
 #'   - **ids**: Data frame of the ID columns, or `NULL` if there are none.
@@ -23,7 +23,7 @@
 #'   - **original**: Data frame of all columns, as they are in UCI's file.
 #'   - **headers**: Column names of `original`.
 #' - **metadata**: What UCI records about the data set. A field UCI has no
-#'   answer for is `NULL`.
+#'   answer for is `NULL` or an empty list.
 #'   - **uci_id**: ID of the data set.
 #'   - **name**: Name of the data set.
 #'   - **repository_url**: Address of its page on the UCI website.
@@ -32,7 +32,8 @@
 #'   - **area**: Subject area, such as health and medicine.
 #'   - **tasks**: Machine learning tasks, such as classification.
 #'   - **characteristics**: Kinds of data, such as multivariate or time-series.
-#'   - **num_instances**: Number of rows.
+#'   - **num_instances**: Number of rows, according to UCI. The file can have
+#'     more or fewer.
 #'   - **num_features**: Number of feature columns.
 #'   - **feature_types**: Types of the features, such as real or categorical.
 #'   - **demographics**: Demographic traits among the variables, such as age.
@@ -84,10 +85,14 @@
 #' @section Rows that do not match the column names:
 #' In a few files, such as the one of Lenses (id 58), rows have more or fewer
 #' values than the file has column names. You get all values and a warning,
-#' because some of them may be under the wrong name. Names go to the columns from
-#' the left, and a column without one is called `V6`, for example. To put the
-#' names right, compare `original` with `metadata$additional_info$variable_info`,
-#' where UCI often describes the columns in order.
+#' because some of them may be under the wrong name.
+#'
+#' Names go to the columns from the left. The one exception is a target that is
+#' named last in a file where every row has too many values. It gets the last
+#' column. A column without a name is called `V5`, for example, and is only in
+#' `original`. To check the names, compare `original` with
+#' `metadata$additional_info$variable_info`, where UCI often describes the
+#' columns in order.
 #'
 #' @seealso [list_available_datasets()] to find a data set.
 #'
@@ -140,9 +145,9 @@ fetch_dataset <- function(query) {
     )
   }
 
-  original <- uci_csv(metadata$data_url)
   variables <- text_table(metadata$variables)
   variables$name <- trimws(variables$name)
+  original <- uci_csv(metadata$data_url, variables)
   metadata$variables <- NULL
 
   new_dataset(

@@ -18,21 +18,32 @@
 
 - `fetch_ucirepo()` returns the right columns when a file uses a column name more
   than once. It used to return the first of them each time. This changes the
-  `features` of Parkinsons, Istanbul Stock Exchange and Diabetic Retinopathy
-  Debrecen, and all `targets` of Stock Portfolio Performance, which were copies of
-  its features.
+  `features` of Parkinsons, Istanbul Stock Exchange, Diabetic Retinopathy Debrecen
+  and Lymphography, and all `targets` of Stock Portfolio Performance, which were
+  copies of its features.
 
-- `fetch_ucirepo()` warns when rows have more or fewer values than the file has
-  column names, because some values may then be under the wrong name. Affected are
-  Cylinder Bands, Echocardiogram, Hayes-Roth, Lenses and Lymphography, which used
-  to come without a warning. Chess (King-Rook vs. King-Pawn), Statlog (Shuttle) and
-  Gas Sensor Array Drift at Different Concentrations can be fetched now. They used
-  to stop with "argument is of length zero".
+- `fetch_ucirepo()` keeps every value in its row and column when rows have more or
+  fewer values than the file has column names. It warns, because a name may be
+  missing or wrong, and says which columns have none.
+
+    - Lenses has the right `ids` and `features` now. Each used to hold the values
+      of the next column.
+    - Echocardiogram has 132 rows and no longer 133, because a long row is not
+      broken in two.
+    - Cylinder Bands, Hayes-Roth and Lymphography used to come without a warning.
+    - Chess (King-Rook vs. King-Pawn), Statlog (Shuttle) and Gas Sensor Array Drift
+      at Different Concentrations can be fetched. They used to stop with "argument
+      is of length zero".
 
 - Missing values are `NA`. UCI writes them as `NaN`, which `fetch_ucirepo()` used
   to return as the number `NaN`, or as the text `"NaN"` in a column of text,
   where `is.na()` does not find it. An empty cell in a column of text is `NA`
-  now too.
+  now too. This changes the type of some columns: whole numbers with gaps are
+  integer, and a column with nothing but gaps is logical. So is `temper-rolling`
+  in Annealing, where the only value besides the gaps is `T`.
+
+- `fetch_ucirepo()` works in an R session that does not use UTF-8. Some data sets,
+  such as Gender by Name, used to stop there with "undefined columns selected".
 
 - `fetch_ucirepo()` gives a message and an empty result when the data file
   cannot be downloaded. It used to stop with "argument is of length zero".

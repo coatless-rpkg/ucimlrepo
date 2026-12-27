@@ -18,28 +18,35 @@ uci_json <- function(url, query = list()) {
   )
 
   # Errors arrive with HTTP status 200 too. The status that counts is in the body.
-  if (!is.list(reply) || is.null(reply$status)) {
+  status <- if (is.list(reply)) reply$status
+  if (!is.null(status) && status != 200) {
+    uci_unavailable("The UCI ML Repository replied: ", reply$message, status = status)
+  }
+  if (is.null(status) || is.null(reply$data)) {
     uci_unavailable(
       "The UCI ML Repository sent an unexpected reply. ",
       "It may be down for maintenance."
     )
-  }
-  if (reply$status != 200) {
-    uci_unavailable("The UCI ML Repository replied: ", reply$message, status = reply$status)
   }
 
   reply$data
 }
 
 # A data file as a data frame, with the column names as they are in the file.
-uci_csv <- function(url) {
+# `variables` is what UCI lists as the columns, with their roles.
+uci_csv <- function(url, variables = NULL) {
   resp <- uci_perform(httr2::request(url))
+  body <- if (httr2::resp_has_body(resp)) httr2::resp_body_raw(resp) else raw()
 
+  # R itself skips a byte order mark only when the session uses UTF-8.
+  if (identical(body[1:3], as.raw(c(0xef, 0xbb, 0xbf)))) {
+    body <- body[-(1:3)]
+  }
   file <- tempfile(fileext = ".csv")
   on.exit(unlink(file))
-  writeBin(if (httr2::resp_has_body(resp)) httr2::resp_body_raw(resp) else raw(), file)
+  writeBin(body, file)
 
-  df <- tryCatch(read_csv_rows(file), error = function(e) {
+  df <- tryCatch(read_csv_rows(file, variables), error = function(e) {
     uci_unavailable("Could not read ", url, "\n", conditionMessage(e))
   })
   if (nrow(df) == 0) {
@@ -51,9 +58,8 @@ uci_csv <- function(url) {
 
 # Read a CSV file whose rows may have more or fewer values than its header has
 # names. `read.csv()` alone takes the first column as row names, breaks a long
-# row in two, or fails. Here a value stays in its row and its place. Names go to
-# the columns from the left, and a column without one is called `V7`, for example.
-read_csv_rows <- function(file) {
+# row in two, or fails. Here a value stays in its row and its place.
+read_csv_rows <- function(file, variables = NULL) {
   # A row with line breaks in quotes counts as NA up to its last line.
   values <- utils::count.fields(file, sep = ",", quote = "\"", comment.char = "")
   values <- values[!is.na(values)][-1]
@@ -63,33 +69,60 @@ read_csv_rows <- function(file) {
 
   con <- file(file, "r")
   on.exit(close(con))
-  header <- scan(con, "", sep = ",", quote = "\"", nlines = 1, strip.white = TRUE, quiet = TRUE)
-
-  mismatched <- sum(values != length(header))
-  if (mismatched > 0) {
-    warning(
-      "The data file names ", length(header), " columns, but ", mismatched, " of its ",
-      length(values), " rows have more or fewer values.\n",
-      "Some values may be in the wrong column.",
-      call. = FALSE
-    )
+  header <- scan(
+    con, "",
+    sep = ",", quote = "\"", nlines = 1, strip.white = TRUE, quiet = TRUE,
+    na.strings = character(), encoding = "UTF-8"
+  )
+  if (length(variables$name) > 0 && !any(trimws(header) %in% variables$name)) {
+    stop("It has none of the columns that UCI lists.")
   }
 
   # Continues after the header. NaN is how UCI writes a missing value, also in
   # columns of text.
-  utils::read.csv(
+  width <- max(values, length(header))
+  df <- utils::read.csv(
     con,
     header = FALSE,
-    col.names = c(header, paste0("V", seq_len(max(values, length(header))))[-seq_along(header)]),
-    check.names = FALSE,
-    na.strings = c("NA", "NaN", "")
+    col.names = paste0("V", seq_len(width)),
+    na.strings = c("NA", "NaN", ""),
+    encoding = "UTF-8"
   )
+
+  # Names go to the columns from the left, and a column without one stays `V7`,
+  # for example. When every row is longer than the header, the target is still the
+  # last column, so a target that is named last goes there. An empty last column
+  # only means that the rows end with a comma.
+  last <- length(header)
+  place <- seq_len(last)
+  targets <- variables$name[variables$role %in% "Target"]
+  if (all(values > last) && trimws(header[last]) %in% targets && !all(is.na(df[[width]]))) {
+    place[last] <- width
+  }
+  names(df)[place] <- header
+
+  mismatched <- sum(values != last)
+  if (mismatched > 0) {
+    unnamed <- setdiff(seq_len(width), place)
+    warning(
+      "Rows that do not match the ", last, " column names in the data file: ",
+      mismatched, " of ", length(values), ".\n",
+      "Some values may be under the wrong name, see ?fetch_ucirepo.",
+      if (length(unnamed) > 0) {
+        paste0("\nColumns without a name: ", toString(names(df)[unnamed]))
+      },
+      call. = FALSE
+    )
+  }
+
+  df
 }
 
 uci_perform <- function(req) {
   # Give up on a server that goes quiet, but not on a large file that is still
-  # arriving. `timeout` is R's own option for downloads.
-  timeout <- getOption("timeout")
+  # arriving. `timeout` is R's own option for downloads. It can be Inf, while
+  # libcurl counts milliseconds in an integer.
+  timeout <- min(getOption("timeout"), .Machine$integer.max %/% 1000L)
   req <- httr2::req_options(
     req,
     connecttimeout = timeout,

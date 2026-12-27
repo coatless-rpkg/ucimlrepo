@@ -82,6 +82,22 @@ test_that("spaces around a variable name do not matter", {
   expect_true(all(news$variables$name %in% names(news$data$original)))
 })
 
+test_that("the target stays the target when a name is missing in the file", {
+  # The file of Lenses has six values in a row and five names. The one missing is
+  # that of the tear production rate, which comes before the class.
+  local_uci(json = "lenses.json", csv = "lenses.csv")
+
+  expect_warning(lenses <- fetch_ucirepo(id = 58), "without a name: V5")
+
+  expect_equal(as.vector(table(lenses$data$targets$class)), c(4, 5, 15))
+  expect_equal(lenses$data$ids$id, 1:24)
+  expect_named(lenses$data$features, c("age", "spectacle_prescription", "astigmatic"))
+  expect_equal(
+    lenses$data$headers,
+    c("id", "age", "spectacle_prescription", "astigmatic", "V5", "class")
+  )
+})
+
 test_that("a listed variable that is not in the file is named in a warning", {
   local_uci(json = "auto-mpg.json", csv = I("car_name,cylinders,mpg\nford torino,8,17\n"))
 
@@ -138,10 +154,20 @@ test_that("a data file that cannot be downloaded gives an empty result", {
   expect_equal(nrow(result$data$original), 0)
 })
 
+test_that("a page in place of the data file gives an empty result", {
+  local_uci(json = "auto-mpg.json", csv = I("<html>\n<p>Back soon, we hope</p>\n</html>\n"))
+  expect_message(result <- fetch_ucirepo(id = 9), "none of the columns that UCI lists")
+  expect_equal(nrow(result$data$original), 0)
+})
+
 test_that("no connection gives a message and an empty result", {
   local_uci_offline()
   expect_message(result <- fetch_ucirepo(id = 9), "Could not reach")
   expect_equal(nrow(result$data$original), 0)
+
+  # A search would not help here.
+  shown <- capture.output(fetch_ucirepo(name = "heart"), type = "message")
+  expect_no_match(shown, "list_available_datasets", all = TRUE)
 })
 
 test_that("an empty result has the parts of a full one", {

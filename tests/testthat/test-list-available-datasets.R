@@ -100,6 +100,12 @@ test_that("printing keeps each data set on one line", {
   capture.output(expect_invisible(print(sets)))
 })
 
+test_that("printing says what was asked for", {
+  local_uci(json = "list-aim-ahead.json")
+  sets <- list_available_datasets(filter = "aim-ahead", search = "disease")
+  expect_output(print(sets), 'UCI data sets for filter "aim-ahead", search "disease"', fixed = TRUE)
+})
+
 test_that("printing works on part of a list", {
   local_uci(json = "list-climate.json")
   sets <- list_available_datasets(area = "climate and environment")

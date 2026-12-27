@@ -92,6 +92,8 @@ with(auto$metadata, cat(
 ))
 ```
 
+UCI does not know the creators of every data set. If they are missing, look at the citation on the page of the data set, at `repository_url`.
+
 ## Why a column ends up where it does
 
 UCI gives each variable a role, and the role decides which data frame its column goes to. Bike Sharing (id 275) has all four.
@@ -116,11 +118,7 @@ subset(bikes$variables, role == "Other")
 
 **Question marks.** A few files, such as the one of Adult (id 2), have a `?` where a value is missing. UCI does not declare it, so it stays, and a column of numbers with a `?` in it comes back as text. `type.convert(x, na.strings = "?", as.is = TRUE)` puts both right for a data frame `x`.
 
-**A warning about rows with more or fewer values.** In a few files, such as the
-one of Lenses (id 58), the rows do not match the column names. You get all values,
-but some may be under the wrong name, and a column without a name is called `V6`,
-for example. Compare them with `metadata$additional_info$variable_info` before you
-use them.
+**A warning about rows that do not match the column names.** In a few files, such as the one of Lenses (id 58), rows have more or fewer values than there are names. You get all values, but some may be under the wrong name. A column without a name is called `V5`, for example, and is only in `original`. Compare `original` with `metadata$additional_info$variable_info` before you use the data.
 
 ---
 

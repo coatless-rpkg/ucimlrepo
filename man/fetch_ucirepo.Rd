@@ -17,7 +17,7 @@ of \code{\link[=list_available_datasets]{list_available_datasets()}} and in the 
 \value{
 A list with three parts. Printing it shows a short summary.
 
-\if{html}{\figure{fetched-data-set.svg}{options: class="only-light" style="width:100\%;background:white;border-radius:8px" alt="Parts of a fetched data set: data with ids, features, targets, original and headers; variables with one row per column; and metadata about where the data comes from"}\figure{fetched-data-set-dark.svg}{options: class="only-dark" style="width:100\%;display:none" alt=""}}
+\if{html}{\figure{fetched-data-set.svg}{options: class="only-light" style="width:100\%;background:white;border-radius:8px" alt="Parts of a fetched data set: data with ids, features, targets, original and headers; variables with one row per column; and metadata about where the data comes from"}\figure{fetched-data-set-dark.svg}{options: class="only-dark" style="width:100\%;display:none" alt="Parts of a fetched data set: data with ids, features, targets, original and headers; variables with one row per column; and metadata about where the data comes from"}}
 \itemize{
 \item \strong{data}: The data itself.
 \itemize{
@@ -28,7 +28,7 @@ A list with three parts. Printing it shows a short summary.
 \item \strong{headers}: Column names of \code{original}.
 }
 \item \strong{metadata}: What UCI records about the data set. A field UCI has no
-answer for is \code{NULL}.
+answer for is \code{NULL} or an empty list.
 \itemize{
 \item \strong{uci_id}: ID of the data set.
 \item \strong{name}: Name of the data set.
@@ -38,7 +38,8 @@ answer for is \code{NULL}.
 \item \strong{area}: Subject area, such as health and medicine.
 \item \strong{tasks}: Machine learning tasks, such as classification.
 \item \strong{characteristics}: Kinds of data, such as multivariate or time-series.
-\item \strong{num_instances}: Number of rows.
+\item \strong{num_instances}: Number of rows, according to UCI. The file can have
+more or fewer.
 \item \strong{num_features}: Number of feature columns.
 \item \strong{feature_types}: Types of the features, such as real or categorical.
 \item \strong{demographics}: Demographic traits among the variables, such as age.
@@ -108,10 +109,14 @@ names. Within \code{features} or \code{targets}, later copies get a number, such
 
 In a few files, such as the one of Lenses (id 58), rows have more or fewer
 values than the file has column names. You get all values and a warning,
-because some of them may be under the wrong name. Names go to the columns from
-the left, and a column without one is called \code{V6}, for example. To put the
-names right, compare \code{original} with \code{metadata$additional_info$variable_info},
-where UCI often describes the columns in order.
+because some of them may be under the wrong name.
+
+Names go to the columns from the left. The one exception is a target that is
+named last in a file where every row has too many values. It gets the last
+column. A column without a name is called \code{V5}, for example, and is only in
+\code{original}. To check the names, compare \code{original} with
+\code{metadata$additional_info$variable_info}, where UCI often describes the
+columns in order.
 }
 
 \examples{
